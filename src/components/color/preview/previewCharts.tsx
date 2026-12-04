@@ -3,6 +3,7 @@ import { useId } from 'react';
 import type { UiLayoutSlot } from '@lib/color/layoutModes';
 
 import { PreviewSlotTarget, type PreviewSlotEditHandler } from './PreviewSlotTarget';
+import { smoothPath, toPoints } from './previewChartPaths';
 import { vividFill } from './previewColor';
 import { tint } from './previewPrimitives';
 import { useTx } from '@/context/I18nContext';
@@ -14,61 +15,6 @@ export type ChartSeries = {
   color: string;
   slot: UiLayoutSlot;
 };
-
-function toPoints(
-  values: readonly number[],
-  width: number,
-  height: number,
-  pad: number,
-  rangeOverride?: { min: number; max: number },
-): [number, number][] {
-  const max = rangeOverride?.max ?? Math.max(...values);
-  const min = rangeOverride?.min ?? Math.min(...values);
-  const range = max - min || 1;
-
-  return values.map((value, index) => {
-    const x = values.length === 1 ? width / 2 : (index / (values.length - 1)) * width;
-    const y = height - pad - ((value - min) / range) * (height - pad * 2);
-    return [x, y];
-  });
-}
-
-function smoothPath(points: [number, number][]): string {
-  if (points.length < 2) {
-    return points.length === 1 ? `M${points[0]![0]},${points[0]![1]}` : '';
-  }
-
-  let d = `M${points[0]![0].toFixed(1)},${points[0]![1].toFixed(1)}`;
-
-  for (let i = 0; i < points.length - 1; i += 1) {
-    const p0 = points[i - 1] ?? points[i]!;
-    const p1 = points[i]!;
-    const p2 = points[i + 1]!;
-    const p3 = points[i + 2] ?? p2;
-    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
-    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
-    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
-    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
-    d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
-  }
-
-  return d;
-}
-
-export function Sparkline({ values, color, surfaceHex, height = 30 }: { values: readonly number[]; color: string; surfaceHex: string; height?: number }) {
-  // A lighter touch than solid fills — enough lift to read as "your palette, brighter".
-  const vivid = vividFill(color, surfaceHex, 0.25);
-  const points = toPoints(values, 100, height, 4);
-  const path = smoothPath(points);
-  const last = points[points.length - 1]!;
-
-  return (
-    <svg viewBox={`0 0 100 ${height}`} width="100%" height={height} preserveAspectRatio="none" aria-hidden="true">
-      <path d={path} fill="none" stroke={vivid} strokeWidth={2.25} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-      <circle cx={last[0]} cy={last[1]} r={2.6} fill={vivid} vectorEffect="non-scaling-stroke" />
-    </svg>
-  );
-}
 
 export function AreaChart({
   values,
@@ -141,14 +87,13 @@ export function AreaChart({
       <path d={area} fill={`url(#${gradientId})`} />
       <path
         d={line}
-        className="preview-draw"
+        className="preview-reveal"
         fill="none"
         stroke={vividLine}
         strokeWidth={2.25}
         strokeLinecap="round"
         strokeLinejoin="round"
         vectorEffect="non-scaling-stroke"
-        style={{ ['--preview-draw-length' as string]: '260' }}
       />
     </svg>
   );

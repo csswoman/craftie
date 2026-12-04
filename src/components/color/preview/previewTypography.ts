@@ -108,6 +108,7 @@ export function heroStyle(_fonts?: PreviewFonts): TypeRoleStyle {
 
 /** Weights for primitives that cannot take a full role style (badges, segmented controls). */
 export const ROLE_WEIGHT = {
+  body: 'var(--role-body-weight, var(--weight-body))',
   caption: 'var(--role-caption-weight, var(--weight-body))',
   label: 'var(--role-label-weight, var(--weight-body))',
   button: 'var(--role-button-weight, var(--weight-body))',

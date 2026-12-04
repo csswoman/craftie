@@ -5,8 +5,9 @@ import { useState } from 'react';
 import type { ResolvedLayoutColors } from '@lib/color/layoutModes';
 
 import { DashboardAsidePanels } from './DashboardAsidePanels';
-import { DashboardChannelPanel } from './DashboardChannelPanel';
+import { DashboardContrastTrend } from './DashboardContrastTrend';
 import { DashboardMetricCard } from './DashboardMetricCard';
+import { DashboardPaletteHero } from './DashboardPaletteHero';
 import { DashboardSidebar } from './DashboardSidebar';
 import { PreviewSlotTarget, type PreviewSlotEditHandler } from './PreviewSlotTarget';
 import {
@@ -19,7 +20,7 @@ import {
   type DashboardRange,
 } from './dashboardPreviewData';
 import { vividFill } from './previewColor';
-import { SegmentedControl } from './previewPrimitives';
+import { SegmentedControl, tint } from './previewPrimitives';
 import {
   bodyStyle,
   buttonStyle,
@@ -46,6 +47,9 @@ export const DASHBOARD_VISUAL_SLOTS = [
   'brand1',
   'brand2',
   'brand3',
+  'brand4',
+  'brand5',
+  'brand6',
   'data1',
   'data2',
   'data3',
@@ -53,6 +57,32 @@ export const DASHBOARD_VISUAL_SLOTS = [
 ] as const;
 
 export const DASHBOARD_CONTAINER_CLASS = 'preview-root @container/dashboard';
+
+const AURORA = [
+  { slot: 'brand1', className: '-right-16 -top-24 h-64 w-64', drift: ['-28px', '18px', '16s'] },
+  { slot: 'brand2', className: 'right-48 -top-28 h-56 w-56', drift: ['24px', '22px', '19s'] },
+  { slot: 'brand3', className: 'right-20 top-10 h-40 w-40', drift: ['-18px', '-14px', '13s'] },
+] as const;
+
+/** Ambient palette glow behind the header's right side — decoration, kept clear of the greeting text. */
+function DashboardAurora({ colors }: { colors: ResolvedLayoutColors }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 overflow-hidden">
+      {AURORA.map(({ slot, className, drift }) => (
+        <span
+          key={slot}
+          className={`preview-drift absolute rounded-full blur-3xl ${className}`}
+          style={{
+            background: tint(colors[slot], 18),
+            ['--drift-x' as string]: drift[0],
+            ['--drift-y' as string]: drift[1],
+            ['--drift-dur' as string]: drift[2],
+          }}
+        />
+      ))}
+    </div>
+  );
+}
 
 export function DashboardLayoutPreview({ colors, fonts = DEFAULT_PREVIEW_FONTS, onEditSlot }: {
   colors: ResolvedLayoutColors;
@@ -83,7 +113,8 @@ export function DashboardLayoutPreview({ colors, fonts = DEFAULT_PREVIEW_FONTS, 
           onEditSlot={onEditSlot}
         />
 
-        <main className="min-w-0 flex-1 p-6 @min-[900px]/dashboard:px-8 @min-[900px]/dashboard:py-7">
+        <main className="relative isolate min-w-0 flex-1 p-6 @min-[900px]/dashboard:px-8 @min-[900px]/dashboard:py-7">
+          <DashboardAurora colors={colors} />
           <header
             className="preview-rise flex flex-wrap items-start justify-between gap-x-6 gap-y-5"
             style={{ animationDelay: previewStaggerDelay(0) }}
@@ -122,40 +153,32 @@ export function DashboardLayoutPreview({ colors, fonts = DEFAULT_PREVIEW_FONTS, 
             </div>
           </header>
 
-          <div className="@container/dashkpi mt-8">
-            <PreviewSlotTarget
-              slot="divider"
-              onEditSlot={onEditSlot}
-              className="preview-rise grid grid-cols-2 gap-px overflow-hidden rounded-xl border @min-[640px]/dashkpi:grid-cols-4"
-              style={{ backgroundColor: colors.divider, borderColor: colors.border, animationDelay: previewStaggerDelay(1) }}
-            >
-              {DASHBOARD_METRICS.map((metric) => (
-                <DashboardMetricCard key={metric.label} colors={colors} fonts={fonts} metric={metric} onEditSlot={onEditSlot} />
-              ))}
-            </PreviewSlotTarget>
-          </div>
-
-          <section className="mt-6 grid min-w-0 gap-6 @min-[800px]/dashboard:grid-cols-[minmax(0,1.7fr)_minmax(16rem,0.9fr)]">
-            <div className="@container/dashmain flex min-w-0 flex-col gap-6">
-              <div className="preview-rise h-full" style={{ animationDelay: previewStaggerDelay(5) }}>
-                <DashboardChannelPanel
-                  colors={colors}
-                  fonts={fonts}
-                  range={range}
-                  onEditSlot={onEditSlot}
-                />
-              </div>
-            </div>
-
-            <div className="preview-rise flex min-w-0" style={{ animationDelay: previewStaggerDelay(6) }}>
-              <DashboardAsidePanels
+          {/* Summary strip first: four KPIs read as one line before the detail panels. */}
+          <section className="mt-7 grid min-w-0 auto-rows-fr grid-cols-2 gap-4 @min-[720px]/dashboard:grid-cols-4">
+            {DASHBOARD_METRICS.map((metric, index) => (
+              <DashboardMetricCard
+                key={metric.label}
                 colors={colors}
                 fonts={fonts}
-                activity={activity}
+                metric={{ ...metric, value: metric.values[range] }}
+                index={index}
                 onEditSlot={onEditSlot}
               />
+            ))}
+          </section>
+
+          <section className="mt-5 grid min-w-0 gap-5 @min-[1000px]/dashboard:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+            <div className="preview-rise min-w-0" style={{ animationDelay: previewStaggerDelay(6) }}>
+              <DashboardPaletteHero colors={colors} fonts={fonts} range={range} onEditSlot={onEditSlot} />
+            </div>
+            <div className="preview-rise min-w-0" style={{ animationDelay: previewStaggerDelay(7) }}>
+              <DashboardContrastTrend colors={colors} fonts={fonts} range={range} onEditSlot={onEditSlot} />
             </div>
           </section>
+
+          <div className="preview-rise mt-5 min-w-0" style={{ animationDelay: previewStaggerDelay(8) }}>
+            <DashboardAsidePanels colors={colors} fonts={fonts} activity={activity} onEditSlot={onEditSlot} />
+          </div>
         </main>
       </div>
     </PreviewSlotTarget>

@@ -29,7 +29,11 @@ export function LandingContrastProof({
   ];
 
   return (
-    <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-3" aria-label={t('ui.LandingContrastProof.contraste-medido')}>
+    <ul
+      className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t pt-6"
+      style={{ borderColor: `color-mix(in srgb, ${onHero} 22%, transparent)` }}
+      aria-label={t('ui.LandingContrastProof.contraste-medido')}
+    >
       {proofs.map((proof) => {
         const readout = contrastReadout(proof.fg, proof.bg);
 
@@ -38,7 +42,11 @@ export function LandingContrastProof({
             <span
               aria-hidden="true"
               className="grid size-9 place-items-center rounded-[10px]"
-              style={{ backgroundColor: proof.bg, color: proof.fg, outline: `1px solid ${onHero}`, outlineOffset: 1 }}
+              style={{
+                backgroundColor: proof.bg,
+                color: proof.fg,
+                boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${onHero} 28%, transparent)`,
+              }}
             >
               Aa
             </span>

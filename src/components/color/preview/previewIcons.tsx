@@ -21,7 +21,10 @@ export type PreviewIconName =
   | 'arrowDown'
   | 'arrowRight'
   | 'filter'
-  | 'sparkles';
+  | 'sparkles'
+  | 'bag'
+  | 'truck'
+  | 'rotate';
 
 const PATHS: Record<PreviewIconName, string> = {
   grid: 'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',
@@ -47,6 +50,9 @@ const PATHS: Record<PreviewIconName, string> = {
   arrowRight: 'M5 12h14 M13 6l6 6-6 6',
   filter: 'M3 5h18l-7 8v6l-4 2v-8L3 5z',
   sparkles: 'M12 3l1.8 4.7L18 9l-4.2 1.3L12 15l-1.8-4.7L6 9l4.2-1.3L12 3z',
+  bag: 'M5 8h14l-1 12H6L5 8z M9 8V6a3 3 0 0 1 6 0v2',
+  truck: 'M3 6h11v10H3z M14 10h4l3 3v3h-7 M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z M17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
+  rotate: 'M3 12a9 9 0 1 0 3-6.7 M3 4v5h5',
 };
 
 const FILLED = new Set<PreviewIconName>(['play', 'pause']);

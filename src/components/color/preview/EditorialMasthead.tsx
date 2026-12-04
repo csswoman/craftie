@@ -4,12 +4,12 @@ import { EDITORIAL_GUTTER_CLASS, EDITORIAL_MASTHEAD, EDITORIAL_NAV } from './edi
 import { buttonPairOn } from './previewButtons';
 import { readableInk } from './previewColor';
 import { PreviewSlotTarget, type PreviewSlotEditHandler } from './PreviewSlotTarget';
-import { buttonStyle, captionStyle, heroStyle, labelStyle, ROLE_WEIGHT, type PreviewFonts } from './previewTypography';
+import { buttonStyle, captionStyle, eyebrowStyle, heroStyle, labelStyle, ROLE_WEIGHT, type PreviewFonts } from './previewTypography';
 import { useT, useTx } from '@/context/I18nContext';
 
 /**
- * Classic magazine masthead: issue line and subscribe action, a centered
- * wordmark, then the section nav between a thick and a thin rule.
+ * Newsstand masthead: a slim chrome bar with the issue and the subscribe action,
+ * a large wordmark on the paper, then the section nav under a double rule.
  */
 export function EditorialMasthead({
   colors,
@@ -23,11 +23,16 @@ export function EditorialMasthead({
   const tx = useTx();
   const t = useT();
   const subscribe = buttonPairOn(colors, colors.chrome);
-  const activeInk = readableInk(colors.accent, colors.chrome);
+  const activeInk = readableInk(colors.accent, colors.appBackground);
 
   return (
-    <PreviewSlotTarget slot="chrome" onEditSlot={onEditSlot} className={`preview-rise pt-4 ${EDITORIAL_GUTTER_CLASS}`} style={{ backgroundColor: colors.chrome }}>
-      <div className="flex items-center justify-between gap-4">
+    <header className="preview-rise">
+      <PreviewSlotTarget
+        slot="chrome"
+        onEditSlot={onEditSlot}
+        className={`flex items-center justify-between gap-4 py-2.5 ${EDITORIAL_GUTTER_CLASS}`}
+        style={{ backgroundColor: colors.chrome }}
+      >
         <PreviewSlotTarget slot="mutedText" onEditSlot={onEditSlot} style={captionStyle(fonts, colors.mutedText)}>
           {tx(EDITORIAL_MASTHEAD.issue)}
         </PreviewSlotTarget>
@@ -36,45 +41,52 @@ export function EditorialMasthead({
           <PreviewSlotTarget
             slot="primaryAction"
             onEditSlot={onEditSlot}
-            className="rounded-full px-4 py-1.5"
+            className="rounded-full px-4 py-1"
             style={{ ...buttonStyle(fonts), backgroundColor: subscribe.fill, color: subscribe.on }}
           >{t('ui.EditorialMasthead.suscribirse')}</PreviewSlotTarget>
         </div>
-      </div>
-
-      <div className="py-6 text-center">
-        <PreviewSlotTarget slot="text" onEditSlot={onEditSlot} style={{ ...heroStyle(fonts), lineHeight: 1 }}>
-          {tx(EDITORIAL_MASTHEAD.name)}
-        </PreviewSlotTarget>
-        <PreviewSlotTarget slot="mutedText" onEditSlot={onEditSlot} className="mt-2" style={labelStyle(fonts, colors.mutedText)}>
-          {tx(EDITORIAL_MASTHEAD.tagline)}
-        </PreviewSlotTarget>
-      </div>
-
-      <PreviewSlotTarget
-        slot="text"
-        onEditSlot={onEditSlot}
-        className="border-t-2"
-        style={{ borderColor: colors.text }}
-      >
-        <nav
-          className="flex flex-wrap justify-center gap-x-7 gap-y-1 border-b py-3"
-          style={{ borderColor: colors.divider }}
-          aria-label={t('ui.EditorialMasthead.secciones')}
-        >
-          {EDITORIAL_NAV.map((item, index) => (
-            <span
-              key={item}
-              style={{
-                ...labelStyle(fonts, index === 0 ? activeInk : colors.text),
-                fontWeight: index === 0 ? ROLE_WEIGHT.button : ROLE_WEIGHT.label,
-              }}
-            >
-              {tx(item)}
-            </span>
-          ))}
-        </nav>
       </PreviewSlotTarget>
-    </PreviewSlotTarget>
+
+      <div className={EDITORIAL_GUTTER_CLASS}>
+        <div className="pb-6 pt-9 text-center @min-[720px]/editorial:pt-12">
+          <PreviewSlotTarget
+            slot="text"
+            onEditSlot={onEditSlot}
+            style={{ ...heroStyle(fonts), fontSize: 'calc(var(--role-hero-size, var(--size-h1)) * 1.9)', lineHeight: 0.95, letterSpacing: '-0.03em' }}
+          >
+            {tx(EDITORIAL_MASTHEAD.name)}
+          </PreviewSlotTarget>
+          <PreviewSlotTarget slot="mutedText" onEditSlot={onEditSlot} className="mt-3" style={eyebrowStyle(fonts, colors.mutedText)}>
+            {tx(EDITORIAL_MASTHEAD.tagline)}
+          </PreviewSlotTarget>
+        </div>
+
+        <PreviewSlotTarget slot="text" onEditSlot={onEditSlot} style={{ borderTop: `4px double ${colors.text}` }}>
+          <nav
+            className="flex flex-wrap justify-center gap-x-8 gap-y-1 border-b"
+            style={{ borderColor: colors.divider }}
+            aria-label={t('ui.EditorialMasthead.secciones')}
+          >
+            {EDITORIAL_NAV.map((item, index) => {
+              const active = index === 0;
+
+              return (
+                <span
+                  key={item}
+                  className="-mb-px border-b-2 py-3"
+                  style={{
+                    ...labelStyle(fonts, active ? activeInk : colors.text),
+                    fontWeight: active ? ROLE_WEIGHT.button : ROLE_WEIGHT.label,
+                    borderColor: active ? activeInk : 'transparent',
+                  }}
+                >
+                  {tx(item)}
+                </span>
+              );
+            })}
+          </nav>
+        </PreviewSlotTarget>
+      </div>
+    </header>
   );
 }

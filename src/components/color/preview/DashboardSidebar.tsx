@@ -7,11 +7,12 @@ import { DASHBOARD_NAV, getWeeklyRhythmNote } from './dashboardPreviewData';
 import { PreviewIcon } from './previewIcons';
 import { readableInk } from './previewColor';
 import { ProgressBar } from './previewMeters';
-import { LiveDot } from './previewPrimitives';
+import { LiveDot, tint } from './previewPrimitives';
 import {
   brandStyle,
   captionStyle,
-  headingStyle,
+  displayStyle,
+  eyebrowStyle,
   labelStyle,
   type PreviewFonts,
   ROLE_WEIGHT,
@@ -38,6 +39,7 @@ export function DashboardSidebar({
   const weeklyPercent = 92;
   const weeklyNote = getWeeklyRhythmNote(weeklyPercent);
   const activeInk = readableInk(colors.primaryAction, colors.surfaceElevated);
+  const paletteSlots = ['brand1', 'brand4', 'brand2', 'brand5', 'brand3', 'brand6'] as const;
 
   return (
     <PreviewSlotTarget
@@ -74,23 +76,53 @@ export function DashboardSidebar({
         </div>
 
         <nav className="space-y-1" style={labelStyle(fonts)}>
-          {DASHBOARD_NAV.map((item, index) => (
-            <PreviewSlotTarget
-              key={item.label}
-              slot={index === 0 ? 'surfaceElevated' : 'chrome'}
-              onEditSlot={onEditSlot}
-              className="flex min-w-0 items-center gap-2.5 rounded-lg px-3 py-2 transition-colors duration-150"
-              style={{
-                backgroundColor: index === 0 ? colors.surfaceElevated : 'transparent',
-                color: index === 0 ? activeInk : colors.text,
-                fontWeight: index === 0 ? ROLE_WEIGHT.button : ROLE_WEIGHT.label,
-              }}
-            >
-              <PreviewIcon name={item.icon} size={15} />
-              <span className="min-w-0 truncate">{tx(item.label)}</span>
-            </PreviewSlotTarget>
-          ))}
+          {DASHBOARD_NAV.map((item, index) => {
+            const active = index === 0;
+
+            return (
+              <PreviewSlotTarget
+                key={item.label}
+                slot={active ? 'surfaceElevated' : 'chrome'}
+                onEditSlot={onEditSlot}
+                className="relative flex min-w-0 items-center gap-2.5 overflow-hidden rounded-lg py-2 pl-4 pr-3 transition-[background-color,transform] duration-200 hover:translate-x-0.5 motion-reduce:hover:translate-x-0"
+                style={{
+                  backgroundColor: active ? colors.surfaceElevated : 'transparent',
+                  backgroundImage: active ? `linear-gradient(90deg, ${tint(colors.primaryAction, 18)}, transparent 85%)` : undefined,
+                  boxShadow: active ? `inset 0 0 0 1px ${tint(colors.primaryAction, 22)}, 0 6px 14px -10px rgb(0 0 0 / 0.5)` : undefined,
+                  color: active ? colors.text : colors.mutedText,
+                  // Active reads at the button weight, the rest at body weight: the step is visible in any pair.
+                  fontWeight: active ? ROLE_WEIGHT.button : ROLE_WEIGHT.body,
+                }}
+              >
+                {active ? (
+                  <PreviewSlotTarget
+                    slot="primaryAction"
+                    onEditSlot={onEditSlot}
+                    className="preview-grow absolute inset-y-2 left-1.5 w-[3px] rounded-full"
+                    style={{ backgroundColor: primaryFill, transformOrigin: 'center' }}
+                  />
+                ) : null}
+                <PreviewIcon name={item.icon} size={15} strokeWidth={active ? 2.25 : 1.75} style={active ? { color: activeInk } : undefined} />
+                <span className="min-w-0 truncate">{tx(item.label)}</span>
+              </PreviewSlotTarget>
+            );
+          })}
         </nav>
+
+        <div className="px-3">
+          <PreviewSlotTarget slot="mutedText" onEditSlot={onEditSlot} style={eyebrowStyle(fonts, colors.mutedText)}>{t('ui.DashboardSidebar.paleta-activa')}</PreviewSlotTarget>
+          <div className="mt-3 grid grid-cols-6 gap-1">
+            {paletteSlots.map((slot, index) => (
+              <PreviewSlotTarget
+                key={slot}
+                slot={slot}
+                onEditSlot={onEditSlot}
+                className="swatch-paint h-8 rounded-md transition-transform duration-200 ease-out hover:-translate-y-1 hover:scale-110 motion-reduce:hover:transform-none"
+                style={{ backgroundColor: colors[slot], boxShadow: `inset 0 0 0 1px ${tint(colors.text, 8)}`, ['--swatch-i' as string]: index }}
+              />
+            ))}
+          </div>
+        </div>
 
         <PreviewSlotTarget
           slot="divider"
@@ -98,9 +130,10 @@ export function DashboardSidebar({
           className="border-t px-3 pt-6"
           style={{ borderColor: colors.divider }}
         >
-          <PreviewSlotTarget slot="mutedText" onEditSlot={onEditSlot} style={captionStyle(fonts, colors.mutedText)}>{t('ui.DashboardSidebar.esta-semana')}</PreviewSlotTarget>
-          <PreviewSlotTarget slot="text" onEditSlot={onEditSlot} className="mt-2 tabular-nums" style={headingStyle(fonts)}>
-            {weeklyPercent}%
+          <PreviewSlotTarget slot="mutedText" onEditSlot={onEditSlot} style={eyebrowStyle(fonts, colors.mutedText)}>{t('ui.DashboardSidebar.esta-semana')}</PreviewSlotTarget>
+          <PreviewSlotTarget slot="text" onEditSlot={onEditSlot} className="mt-2 tabular-nums" style={{ ...displayStyle(fonts), lineHeight: 1 }}>
+            {weeklyPercent}
+            <span className="ml-0.5 text-[0.55em]" style={{ fontWeight: ROLE_WEIGHT.caption, color: colors.mutedText }}>%</span>
           </PreviewSlotTarget>
           <PreviewSlotTarget slot="mutedText" onEditSlot={onEditSlot} className="mt-2" style={captionStyle(fonts, colors.mutedText)}>
             {tx(weeklyNote)}

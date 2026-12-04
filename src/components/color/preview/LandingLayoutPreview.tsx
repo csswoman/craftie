@@ -5,6 +5,7 @@ import type { ResolvedLayoutColors } from '@lib/color/layoutModes';
 import { LandingFeatureGrid } from './LandingFeatureGrid';
 import { PreviewSiteFooter } from './PreviewSiteFooter';
 import { LandingHero } from './LandingHero';
+import { LandingSectionIntro } from './LandingSectionIntro';
 import { LandingPricingPlans } from './LandingPricingPlans';
 import { LandingTestimonialCard } from './LandingTestimonialCard';
 import { PreviewSlotTarget, type PreviewSlotEditHandler } from './PreviewSlotTarget';
@@ -12,11 +13,9 @@ import { previewStaggerDelay } from './dashboardPreviewData';
 import { LANDING_FOOTER_LINKS, LANDING_GUTTER_CLASS, LANDING_NAV } from './landingPreviewData';
 import { vividFill } from './previewColor';
 import {
-  bodyStyle,
   brandStyle,
   buttonStyle,
   DEFAULT_PREVIEW_FONTS,
-  headingStyle,
   labelStyle,
   type PreviewFonts,
   previewRootTypeStyle,
@@ -130,28 +129,31 @@ export function LandingLayoutPreview({
           animationDelay: previewStaggerDelay(2),
         }}
       >
-        <PreviewSlotTarget slot="supportSurfaceText" onEditSlot={onEditSlot} style={headingStyle(fonts)}>{t('ui.LandingLayoutPreview.del-color-a-la-guia')}</PreviewSlotTarget>
-        <PreviewSlotTarget
-          slot="supportSurfaceText"
+        <LandingSectionIntro
+          title={t('ui.LandingLayoutPreview.del-color-a-la-guia')}
+          body={t('ui.LandingLayoutPreview.tres-pasos-el-contraste-se')}
+          fonts={fonts}
+          titleSlot="supportSurfaceText"
+          bodySlot="supportSurfaceText"
           onEditSlot={onEditSlot}
-          className="mt-2 max-w-[52ch] text-pretty"
-          style={bodyStyle(fonts)}
-        >{t('ui.LandingLayoutPreview.tres-pasos-el-contraste-se')}</PreviewSlotTarget>
-        <div className="mt-8 @min-[720px]/landing:mt-10">
+        />
+        <div className="mt-8 @min-[720px]/landing:mt-12">
           <LandingFeatureGrid colors={colors} fonts={fonts} onEditSlot={onEditSlot} />
         </div>
       </PreviewSlotTarget>
 
       <main className={`pb-12 pt-12 ${LANDING_GUTTER_CLASS} @min-[720px]/landing:pb-16 @min-[720px]/landing:pt-16`}>
         <section className="preview-rise" style={{ animationDelay: previewStaggerDelay(5) }}>
-          <PreviewSlotTarget slot="text" onEditSlot={onEditSlot} style={headingStyle(fonts)}>{t('ui.LandingLayoutPreview.planes')}</PreviewSlotTarget>
-          <PreviewSlotTarget
-            slot="mutedText"
+          <LandingSectionIntro
+            title={t('ui.LandingLayoutPreview.planes')}
+            body={t('ui.LandingLayoutPreview.estudio-incluye-guia-contraste-y')}
+            fonts={fonts}
+            titleSlot="text"
+            bodySlot="mutedText"
+            bodyColor={colors.mutedText}
             onEditSlot={onEditSlot}
-            className="mt-2 max-w-[48ch] text-pretty"
-            style={bodyStyle(fonts, colors.mutedText)}
-          >{t('ui.LandingLayoutPreview.estudio-incluye-guia-contraste-y')}</PreviewSlotTarget>
-          <div className="mt-6">
+          />
+          <div className="mt-8">
             <LandingPricingPlans colors={colors} fonts={fonts} onEditSlot={onEditSlot} />
           </div>
         </section>

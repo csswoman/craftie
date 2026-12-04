@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  BRAND_SYSTEM_PARTS,
+  DASHBOARD_CONTRAST_TREND,
   DASHBOARD_METRICS,
+  DASHBOARD_RANGES,
+  contrastTrendGain,
+  formatSwatchHex,
+  parseMetricValue,
   DASHBOARD_NAV,
   PALETTE_REVIEW_ROLES,
   STUDIO_SUBTITLE,
@@ -90,5 +96,46 @@ describe('Craftie dashboard content', () => {
       '#333333',
     ]);
     expect(activity.every((item) => item.label.length > 0)).toBe(true);
+  });
+
+  it('splits metric values into an animatable number and its suffix', () => {
+    expect(parseMetricValue('96%')).toEqual({ amount: 96, suffix: '%' });
+    expect(parseMetricValue('12')).toEqual({ amount: 12, suffix: '' });
+    expect(parseMetricValue('n/d')).toEqual({ amount: 0, suffix: 'n/d' });
+  });
+
+  it('gives every metric a value for every range', () => {
+    for (const metric of DASHBOARD_METRICS) {
+      for (const range of DASHBOARD_RANGES) {
+        expect(parseMetricValue(metric.values[range]).amount).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('compares the contrast trend against an equally long previous period', () => {
+    for (const range of DASHBOARD_RANGES) {
+      const { current, previous } = DASHBOARD_CONTRAST_TREND[range];
+      expect(current).toHaveLength(previous.length);
+      expect(contrastTrendGain(range)).toBeGreaterThan(0);
+    }
+  });
+
+  it('pairs each reviewed role with a lighter tone of the same family', () => {
+    expect(PALETTE_REVIEW_ROLES.map((role) => role.tone)).toEqual([
+      'brand4',
+      'brand6',
+      'surfaceElevated',
+      'brand5',
+    ]);
+  });
+
+  it('builds the brand-system total from its parts', () => {
+    const total = BRAND_SYSTEM_PARTS.reduce((sum, part) => sum + part.value, 0);
+    expect(getPaletteProgressNote(total)).toBe('Color y nombres listos.');
+  });
+
+  it('shows hex swatch values in uppercase and leaves other formats alone', () => {
+    expect(formatSwatchHex('#a1b2c3')).toBe('#A1B2C3');
+    expect(formatSwatchHex('oklch(0.6 0.1 30)')).toBe('oklch(0.6 0.1 30)');
   });
 });

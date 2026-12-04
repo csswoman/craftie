@@ -30,7 +30,7 @@ export function LandingHero({ colors, fonts, onEditSlot }: LandingHeroProps) {
       className={`preview-rise relative overflow-hidden py-12 ${LANDING_GUTTER_CLASS} @min-[720px]/landing:py-16`}
       style={{ backgroundColor: hero, color: onHero, animationDelay: previewStaggerDelay(1) }}
     >
-      <div className="relative grid gap-10 @min-[720px]/landing:grid-cols-[minmax(0,1.1fr)_minmax(14rem,0.9fr)] @min-[720px]/landing:items-center @min-[720px]/landing:gap-12">
+      <div className="relative grid gap-10 @min-[720px]/landing:grid-cols-2 @min-[720px]/landing:items-center @min-[720px]/landing:gap-12 @min-[960px]/landing:gap-16">
         <div className="min-w-0">
           <PreviewSlotTarget slot="onHero" onEditSlot={onEditSlot} className="max-w-[14ch]" style={heroStyle(fonts)}>
             {tx(HERO_COPY.headline)}
