@@ -15,9 +15,9 @@ export const en: Record<MessageKey, string> = {
 
   'header.home': 'Back to start',
   'header.untitled': 'Untitled',
-  'header.draft': 'Draft',
+  'header.draft': 'draft',
   'header.saving': 'Saving…',
-  'header.saved': 'Saved',
+  'header.saved': 'saved in this browser',
   'header.saveError': 'Could not save',
   'header.openProjects': 'Open My projects',
   'header.saveAsProject': 'Save as project',
@@ -123,6 +123,9 @@ export const en: Record<MessageKey, string> = {
   'canvas.showRoles': 'Show roles',
   'canvas.showAccents': 'Show accents',
 
+  'start.samplePalette': 'Example palette',
+  'start.sampleContrast': 'Contrast measured with the text color shown on each swatch',
+  'start.or': 'or',
   'start.title': 'Start here',
   'start.lead': 'Pick a style, upload an image or type a color.',
   'start.loadExample': 'See an example palette',

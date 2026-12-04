@@ -64,7 +64,10 @@ export function PaletteCanvasNotices({
   reports,
   onApplyFix,
   onApplyAll,
+  inline = false,
 }: {
+  /** In page flow (inside the System colors drawer) instead of floating over the canvas. */
+  inline?: boolean;
   activeTheme: ThemeId;
   reports: ThemeContrastReport[];
   onApplyFix?: (theme: ThemeId, fix: RoleContrastFix) => void;
@@ -85,10 +88,10 @@ export function PaletteCanvasNotices({
       : `${THEME_LABEL[failing[0].theme]}: hay pares bajo AA`;
 
   return (
-    <div className="absolute left-4 top-4 z-30 grid max-w-sm gap-2">
+    <div className={inline ? 'grid gap-2' : 'absolute left-4 top-4 z-30 grid max-w-sm gap-2'}>
       <div
         role="alert"
-        className="max-h-[60vh] overflow-y-auto rounded-xl border border-fail/40 border-l-4 border-l-fail bg-bg/95 px-3.5 py-3 shadow-[var(--shadow-float)] backdrop-blur"
+        className={`${inline ? '' : 'max-h-[60vh] overflow-y-auto shadow-[var(--shadow-float)] '}rounded-xl border border-fail/40 border-l-4 border-l-fail bg-bg/95 px-3.5 py-3 backdrop-blur`}
       >
         <div className="flex items-start gap-2">
           <AlertTriangle size={16} className="mt-0.5 shrink-0 text-fail" aria-hidden="true" />

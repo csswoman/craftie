@@ -42,7 +42,7 @@ export function CollapsibleSection({
   const iconShellClass = open
     ? isNeutral
       ? 'bg-[var(--chrome-green-soft)] text-[var(--chrome-green)]'
-      : 'bg-[var(--chrome-green)] text-white'
+      : 'bg-[var(--chrome-green)] text-[var(--chrome-on-green)]'
     : 'bg-[var(--chrome-green-soft)] text-[var(--chrome-green)]';
   const headerClass = `flex w-full min-w-0 items-center justify-between gap-[var(--chrome-space-2)] rounded-[var(--chrome-radius-control)] px-[var(--chrome-space-2)] py-[var(--chrome-space-2)] text-left font-sans transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25 ${
     open

@@ -1,8 +1,6 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { Pipette } from 'lucide-react';
-import { StartOptionIcon } from '@/components/color/StartOptionIcon';
 
 import { Button } from '@/components/ui/Button';
 import { useT, useTx } from '@/context/I18nContext';
@@ -32,9 +30,6 @@ export function StartFromColorForm({ onStart }: { onStart: (hex: string) => stri
     >
       <div className="mb-3">
         <label htmlFor={inputId} className="flex items-center gap-2.5 text-[0.9375rem] font-bold text-ink">
-          <StartOptionIcon>
-            <Pipette />
-          </StartOptionIcon>
           {t('start.fromHex')}
         </label>
       </div>
@@ -54,7 +49,7 @@ export function StartFromColorForm({ onStart }: { onStart: (hex: string) => stri
           }}
           className="min-h-11 min-w-0 flex-1 rounded-lg border border-border bg-bg px-3 text-chrome-body text-ink placeholder:text-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25"
         />
-        <Button type="submit" variant="ghost" className="min-h-11 shrink-0 rounded-lg font-semibold text-primary">
+        <Button type="submit" variant="primary" className="min-h-11 shrink-0 rounded-lg font-semibold">
           {t('start.createPalette')}
         </Button>
       </div>

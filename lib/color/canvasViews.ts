@@ -48,3 +48,12 @@ export const CANVAS_VIEW_GROUP_LABEL: Record<CanvasViewGroup, string> = {
 export function getCanvasViewMeta(id: CanvasViewId): CanvasViewMeta {
   return CANVAS_VIEWS.find((view) => view.id === id) ?? CANVAS_VIEWS[3]!;
 }
+
+/** Views that show the palette applied to a piece: the «Layouts» group of the Colors step. */
+export const LAYOUT_VIEW_IDS: readonly CanvasViewId[] = CANVAS_VIEWS.filter(
+  (view) => view.group === 'layout' || view.group === 'preview' || view.id === 'paint',
+).map((view) => view.id);
+
+export function isLayoutView(id: CanvasViewId): boolean {
+  return LAYOUT_VIEW_IDS.includes(id);
+}

@@ -8,13 +8,16 @@ import { useMinWidthQuery } from '@/lib/browser/useMinWidthQuery';
 import { useT } from '@/context/I18nContext';
 
 export type StudioCanvasProps = {
-  sidebar: ReactNode;
+  /** Tools column on wide screens; null gives the canvas the full width. */
+  sidebar: ReactNode | null;
+  /** Bar under the canvas, inside the main column (the System colors drawer). */
+  footer?: ReactNode;
   sidebarHeaderExtra?: ReactNode;
   main: ReactNode;
   mobileToolsDock?: ReactNode;
 };
 
-export function StudioCanvas({ sidebar, sidebarHeaderExtra, main, mobileToolsDock }: StudioCanvasProps) {
+export function StudioCanvas({ sidebar, footer, sidebarHeaderExtra, main, mobileToolsDock }: StudioCanvasProps) {
   const t = useT();
   // The workspace has enough room for its fixed tools column from the desktop breakpoint.
   // Below it, tools remain in the touch-first bottom sheet.
@@ -26,12 +29,14 @@ export function StudioCanvas({ sidebar, sidebarHeaderExtra, main, mobileToolsDoc
     <div className="relative flex flex-1 flex-col bg-bg lg:min-h-0 lg:overflow-hidden">
       {/* Edge-to-edge panels: the tools column and the canvas meet at a 1px hairline, no floating cards. */}
       <div className="flex flex-1 flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom,0px))] lg:min-h-0 lg:flex-row lg:pb-0">
-        <StudioCanvasToolsSidebar
-          sidebar={sidebar}
-          headerExtra={sidebarHeaderExtra}
-          collapsed={showSidebarCollapsed}
-          onToggleCollapsed={toggleSidebarCollapsed}
-        />
+        {sidebar ? (
+          <StudioCanvasToolsSidebar
+            sidebar={sidebar}
+            headerExtra={sidebarHeaderExtra}
+            collapsed={showSidebarCollapsed}
+            onToggleCollapsed={toggleSidebarCollapsed}
+          />
+        ) : null}
 
         <main
           aria-label={t('ui.StudioCanvas.vista-del-estudio')}
@@ -40,6 +45,7 @@ export function StudioCanvas({ sidebar, sidebarHeaderExtra, main, mobileToolsDoc
           <div className="flex min-h-[min(52vh,560px)] flex-1 flex-col overflow-visible bg-bg lg:min-h-0 lg:overflow-hidden">
             {main}
           </div>
+          {footer}
         </main>
       </div>
 

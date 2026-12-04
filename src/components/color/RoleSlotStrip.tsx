@@ -66,8 +66,8 @@ export function RoleSlotStrip({
       <ul
         className={`flex min-h-0 ${
           expanded
-            ? `h-full flex-1 flex-col divide-y divide-white/10 ${
-                isWideLayout ? 'min-h-105' : 'min-h-0'
+            ? `h-full flex-1 ${
+                isWideLayout ? 'min-h-105 flex-row' : 'min-h-0 flex-col divide-y divide-white/10'
               }`
             : 'h-16 shrink-0 border-t border-border'
         }`}

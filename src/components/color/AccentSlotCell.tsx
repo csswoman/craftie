@@ -3,6 +3,7 @@
 import { pickReadableTextColor, prefersLightSelectionRing } from '@lib/color/readableText';
 
 import { PaletteSlotOverflowMenu } from './PaletteSlotOverflowMenu';
+import { RoleSlotColumnBody } from './RoleSlotColumnBody';
 import { PaletteToolbarIconButton } from './PaletteToolbarIconButton';
 import { CopyIcon, InfoIcon, RandomColorIcon } from './paletteToolbarIcons';
 import { useT, useTx } from '@/context/I18nContext';
@@ -15,6 +16,8 @@ export type AccentSlotCellProps = {
   editable: boolean;
   isWideLayout: boolean;
   isActive: boolean;
+  /** Full-height column like the role palette, on wide screens. */
+  columnLayout?: boolean;
   onSelect: () => void;
   onOpenDetails: (hex: string) => void;
   onVary: () => void;
@@ -29,6 +32,7 @@ export function AccentSlotCell({
   editable,
   isWideLayout,
   isActive,
+  columnLayout = false,
   onSelect,
   onOpenDetails,
   onVary,
@@ -41,10 +45,11 @@ export function AccentSlotCell({
   const textColor = assigned ? pickReadableTextColor(hex) : 'var(--color-muted)';
   const lightChrome = assigned ? prefersLightSelectionRing(hex) : true;
   const mobileExpanded = expanded && !isWideLayout;
+  const asColumn = columnLayout && expanded && isWideLayout && assigned;
 
   const desktopToolbar = (
-    <div className="pointer-events-none absolute z-10 flex inset-x-0 top-4 justify-center opacity-0 transition-opacity group-hover/accent:opacity-100 group-focus-within/accent:opacity-100">
-      <div className="pointer-events-auto flex items-center gap-1.5">
+    <div className={`pointer-events-none absolute z-10 flex inset-x-0 justify-center ${asColumn ? 'top-[18%]' : 'top-4'} opacity-0 transition-opacity group-hover/accent:opacity-100 group-focus-within/accent:opacity-100`}>
+      <div className={`pointer-events-auto flex items-center ${asColumn ? 'flex-col gap-2.5' : 'gap-1.5'}`}>
         {editable ? (
           <PaletteToolbarIconButton
             label={t('ui.AccentSlotCell.variar', { label: tx(label) })}
@@ -93,10 +98,12 @@ export function AccentSlotCell({
   ];
 
   return (
-    <li className="relative flex min-h-0 min-w-0 flex-1">
+    <li className={`relative flex min-h-0 min-w-0 flex-1 ${asColumn ? 'transition-[flex-grow] duration-300 hover:grow-[1.3] focus-within:grow-[1.3] motion-reduce:transition-none' : ''}`}>
       <div
         className={`group/accent relative flex w-full text-inherit transition-shadow ${
-          expanded
+          asColumn
+            ? 'h-full flex-col items-center justify-end gap-3 px-3 pb-8 pt-16'
+            : expanded
             ? isWideLayout
               ? 'min-h-24 flex-row items-center justify-start gap-5 px-7 py-6'
               : 'min-h-[5.75rem] flex-row items-center justify-between gap-3 px-4 py-3'
@@ -110,6 +117,15 @@ export function AccentSlotCell({
       >
         {!mobileExpanded ? desktopToolbar : null}
 
+        {asColumn ? (
+          <RoleSlotColumnBody
+            column={{ id: label, hex, name, roleLabel: label }}
+            roleLabel={label}
+            ariaLabel={`${tx(label)}: ${tx(name)}, ${hex}`}
+            isActive={isActive}
+            onSelect={onSelect}
+          />
+        ) : (
         <button
           type="button"
           aria-pressed={isActive}
@@ -169,6 +185,7 @@ export function AccentSlotCell({
             )
           ) : null}
         </button>
+        )}
 
         {mobileExpanded && overflowItems.length > 0 ? (
           <PaletteSlotOverflowMenu

@@ -18,10 +18,13 @@ export function CanvasViewSelector({
   activeId,
   palette,
   onSelect,
+  ids,
 }: {
   activeId: CanvasViewId;
   palette: string[];
   onSelect: (id: CanvasViewId) => void;
+  /** Limits the menu to these views; every view when omitted. */
+  ids?: readonly CanvasViewId[];
 }) {
   const tx = useTx();
   const [open, setOpen] = useState(false);
@@ -109,6 +112,7 @@ export function CanvasViewSelector({
               activeId={activeId}
               palette={palette}
               autoFocusActive
+              ids={ids}
               onSelect={(id) => {
                 onSelect(id);
                 setOpen(false);

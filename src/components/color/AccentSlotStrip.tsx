@@ -19,10 +19,22 @@ import { useT, useTx } from '@/context/I18nContext';
 
 export type AccentSlotStripProps = {
   editable?: boolean;
+  /** First family slot to show; 1 skips Acento, which the role palette already shows. */
+  startIndex?: number;
+  /** Full-height columns with assigned slots only, beside the role palette. */
+  columns?: boolean;
+  /** Colors already shown beside the strip; slots with the same hex are skipped in columns mode. */
+  excludeHexes?: readonly string[];
   onOpenDetails: (hex: string, slotIndex: number) => void;
 };
 
-export function AccentSlotStrip({ editable = true, onOpenDetails }: AccentSlotStripProps) {
+export function AccentSlotStrip({
+  editable = true,
+  startIndex = 0,
+  columns = false,
+  excludeHexes = [],
+  onOpenDetails,
+}: AccentSlotStripProps) {
   const tx = useTx();
   const t = useT();
   const {
@@ -53,6 +65,12 @@ export function AccentSlotStrip({ editable = true, onOpenDetails }: AccentSlotSt
       };
     });
   }, [semanticTokens, tx]);
+  const visibleSlots = slots.filter(
+    (slot) =>
+      slot.index >= startIndex
+      && (!columns || (slot.hex !== null && !excludeHexes.includes(slot.hex.toUpperCase()))),
+  );
+  const asColumns = columns && isWideLayout;
 
   const handleCopyHex = useCallback(async (hex: string) => {
     try {
@@ -65,10 +83,13 @@ export function AccentSlotStrip({ editable = true, onOpenDetails }: AccentSlotSt
     }
   }, [tx]);
 
-  if (!semanticTokens || slots.length === 0) return null;
+  if (!semanticTokens || visibleSlots.length === 0) return null;
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col">
+    <div
+      className="relative flex min-h-0 flex-1 flex-col"
+      style={columns ? { flexGrow: visibleSlots.length } : undefined}
+    >
       {copyMessage ? (
         <p
           role="status"
@@ -79,18 +100,19 @@ export function AccentSlotStrip({ editable = true, onOpenDetails }: AccentSlotSt
       ) : null}
 
       <ul
-        className={`flex min-h-0 h-full flex-1 flex-col divide-y divide-white/10 ${
-          isWideLayout ? 'min-h-105' : 'min-h-0'
-        }`}
+        className={`flex min-h-0 h-full flex-1 ${
+          asColumns ? 'flex-row' : 'flex-col divide-y divide-white/10'
+        } ${isWideLayout ? 'min-h-105' : 'min-h-0'}`}
         aria-label={t('ui.AccentSlotStrip.familia-de-acentos')}
       >
-        {slots.map((slot) => (
+        {visibleSlots.map((slot) => (
           <AccentSlotCell
             key={slot.index}
             label={tx(slot.label)}
             name={slot.name}
             hex={slot.hex}
             expanded
+            columnLayout={asColumns}
             editable={editable}
             isWideLayout={isWideLayout}
             isActive={activeIndex === slot.index}

@@ -5,6 +5,7 @@ import { openStudio } from './helpers';
 test.describe('role derivation', () => {
   test('explains the primary color with measured facts', async ({ page }) => {
     await openStudio(page);
+    await page.getByRole('button', { name: /^Colores del sistema/ }).click();
     await page.getByRole('button', { name: /Editar/ }).first().click();
 
     const summary = page.getByText('¿Por qué este color?');

@@ -7,6 +7,7 @@ import type { PaletteRoleId } from '@lib/color/rolePalette';
 import { ContrastBadge } from '@/components/color-engine/ContrastBadge';
 
 import { PaletteColumnToolbar } from './PaletteColumnToolbar';
+import { RoleSlotColumnBody } from './RoleSlotColumnBody';
 import { PaletteShadesOverlay } from './PaletteShadesOverlay';
 import { PaletteSlotOverflowMenu } from './PaletteSlotOverflowMenu';
 import { buildRoleSlotOverflowItems } from './roleSlotOverflowItems';
@@ -55,6 +56,7 @@ export function RoleSlotCell({
   const lightChrome = prefersLightSelectionRing(column.hex);
   const canApplyShade = editable && !locked;
   const mobileExpanded = expanded && !isWideLayout;
+  const wideExpanded = expanded && isWideLayout;
   const contrastBadges = column.contrastBadges ?? [];
   const hasContrastFail = contrastBadges.some((badge) => badge.status === 'fail');
   const contrastSummary = contrastBadges.length
@@ -88,12 +90,14 @@ export function RoleSlotCell({
     onToggleLock,
   });
   return (
-    <li className="relative flex min-h-0 min-w-0 flex-1">
+    <li
+      className={`relative flex min-h-0 min-w-0 flex-1 ${wideExpanded ? 'transition-[flex-grow] duration-300 hover:grow-[1.3] focus-within:grow-[1.3] motion-reduce:transition-none' : ''}`}
+    >
       <div
-        className={`group/slot relative flex w-full text-inherit transition-shadow ${
+        className={`group/slot group/column relative flex w-full text-inherit transition-shadow ${
           expanded
             ? isWideLayout
-              ? 'min-h-24 flex-row items-center justify-start gap-5 px-7 py-6'
+              ? 'h-full flex-col items-center justify-end gap-3 px-3 pb-8 pt-16'
               : 'min-h-[5.75rem] flex-row items-center justify-between gap-3 px-4 py-3'
             : 'h-16 px-1 pb-1.5 pt-6'
         } ${
@@ -117,7 +121,7 @@ export function RoleSlotCell({
           />
         ) : null}
 
-        {locked ? (
+        {locked && !wideExpanded ? (
           <span
             className={`absolute z-10 size-2 rounded-full bg-white/80 ${
               mobileExpanded
@@ -153,7 +157,16 @@ export function RoleSlotCell({
           </div>
         ) : null}
 
-        {!showShades ? (
+        {!showShades && wideExpanded ? (
+          <RoleSlotColumnBody
+            column={column}
+            roleLabel={roleLabel}
+            ariaLabel={`${tx(roleLabel)}: ${tx(column.name)}, ${column.hex}${contrastSummary ? `. ${contrastSummary}` : ''}`}
+            isActive={isActive}
+            onSelect={() => onSelectRole(role)}
+            lock={editable ? { locked, lightChrome, onToggle: onToggleLock } : undefined}
+          />
+        ) : !showShades ? (
           <button
             type="button"
             aria-pressed={isActive}
@@ -189,25 +202,14 @@ export function RoleSlotCell({
             </span>
             {expanded ? (
               <>
-                {mobileExpanded ? (
-                  <div className="min-w-0">
-                    <p className="mt-0.5 min-w-0 truncate text-[1.1875rem] font-semibold leading-snug">
-                      {tx(column.name)}
-                    </p>
-                    <p className="mt-0.5 font-mono text-[0.875rem] font-semibold tracking-normal">
-                      {column.hex.toUpperCase()}
-                    </p>
-                  </div>
-                ) : (
-                  <>
-                    <p className="mt-0.5 max-w-full truncate text-[1.375rem] font-semibold leading-tight">
-                      {tx(column.name)}
-                    </p>
-                    <p className="font-mono text-[0.875rem] font-semibold tracking-normal">
-                      {column.hex.toUpperCase()}
-                    </p>
-                  </>
-                )}
+                <div className="min-w-0">
+                  <p className="mt-0.5 min-w-0 truncate text-[1.1875rem] font-semibold leading-snug">
+                    {tx(column.name)}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[0.875rem] font-semibold tracking-normal">
+                    {column.hex.toUpperCase()}
+                  </p>
+                </div>
                 {contrastBadges.length > 0 ? (
                   <div className={`flex flex-wrap items-center ${mobileExpanded ? 'mt-1 gap-1' : 'mt-2 gap-1.5'}`}>
                     {contrastBadges.map((badge) => (
@@ -228,7 +230,7 @@ export function RoleSlotCell({
           </button>
         ) : null}
 
-        {!showShades && isWideLayout && expanded ? <PaletteColumnToolbar {...toolbarProps} layout="inline" /> : null}
+        {!showShades && wideExpanded ? <PaletteColumnToolbar {...toolbarProps} hoverGroup="column" hideLock /> : null}
 
         {!showShades && mobileExpanded ? (
           <PaletteSlotOverflowMenu

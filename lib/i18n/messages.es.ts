@@ -15,9 +15,9 @@ export const es = {
 
   'header.home': 'Volver al inicio',
   'header.untitled': 'Sin título',
-  'header.draft': 'Borrador',
+  'header.draft': 'borrador',
   'header.saving': 'Guardando…',
-  'header.saved': 'Guardado',
+  'header.saved': 'guardado en este navegador',
   'header.saveError': 'No se pudo guardar',
   'header.openProjects': 'Abrir Mis proyectos',
   'header.saveAsProject': 'Guardar como proyecto',
@@ -123,6 +123,9 @@ export const es = {
   'canvas.showRoles': 'Ver roles',
   'canvas.showAccents': 'Ver acentos',
 
+  'start.samplePalette': 'Paleta de ejemplo',
+  'start.sampleContrast': 'Contraste medido con el color de texto de cada muestra',
+  'start.or': 'o',
   'start.title': 'Empieza por aquí',
   'start.lead': 'Elige un estilo, sube una imagen o escribe un color.',
   'start.loadExample': 'Ver una paleta de ejemplo',

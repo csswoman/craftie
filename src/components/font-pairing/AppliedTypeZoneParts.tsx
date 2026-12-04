@@ -99,55 +99,71 @@ export function RoleRow({
   const pinHint = t(pinned ? 'typeZone.unpin' : 'typeZone.pin', { label: tx(label) });
 
   return (
-    <div className="flex min-w-0 items-center gap-2 py-2.5">
-      <span className="w-[3.25rem] shrink-0 text-chrome-label font-medium text-muted">{tx(label)}</span>
-      {role && onApplyFamily ? (
-        <GoogleFontAutocomplete
-          key={`${role}:${family}`}
-          label={tx(label)}
-          role={role}
-          initialFamily={family}
-          onApply={onApplyFamily}
-          hideLabel
-        />
-      ) : (
+    <div className="my-2 min-w-0 rounded-xl border border-line bg-surface p-3">
+      <div className="flex min-w-0 items-center gap-3">
         <span
-          className="min-w-0 flex-1 truncate text-chrome-title font-medium leading-[1.25] text-ink"
-          style={{ fontFamily: stack, fontWeight: weight }}
-          title={tx(family)}
-        >
-          {tx(family)}
-        </span>
-      )}
-      {weightOptions && onWeightChange ? (
-        <TypeWeightSelect
-          weight={weight}
-          options={weightOptions}
-          onChange={onWeightChange}
-          ariaLabel={t('ui.AppliedTypeZoneParts.peso-de', { label: tx(label) })}
-        />
-      ) : (
-        <TypeWeightBadge weight={weight} />
-      )}
-      <button
-        type="button"
-        onClick={onTogglePin}
-        aria-pressed={pinned}
-        aria-label={tx(pinHint)}
-        title={tx(pinHint)}
-        className={`inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-1.5 transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25 ${pinned
-          ? 'border-primary/45 bg-primary/10 text-primary'
-          : 'border-border bg-bg text-muted hover:border-primary/45 hover:text-primary'
-          }`}
-      >
-        <Pin
-          size={13}
-          strokeWidth={1.25}
-          fill={pinned ? 'currentColor' : 'none'}
           aria-hidden="true"
-        />
-        <span className="text-chrome-caption font-medium">{pinned ? t('ui.AppliedTypeZoneParts.fijado') : t('ui.AppliedTypeZoneParts.fijar')}</span>
-      </button>
+          className="grid size-12 shrink-0 place-items-center rounded-lg bg-surface-raised text-2xl leading-none text-ink"
+          style={{ fontFamily: stack, fontWeight: weight }}
+        >
+          Aa
+        </span>
+        <div className="min-w-0 flex-1">
+          <span className="block text-chrome-caption font-bold uppercase tracking-[0.08em] text-muted">{tx(label)}</span>
+          {role && onApplyFamily ? (
+            <GoogleFontAutocomplete
+              key={`${role}:${family}`}
+              label={tx(label)}
+              role={role}
+              initialFamily={family}
+              onApply={onApplyFamily}
+              hideLabel
+            />
+          ) : (
+            <span
+              className="block min-w-0 truncate text-chrome-title font-semibold leading-[1.25] text-ink"
+              style={{ fontFamily: stack, fontWeight: weight }}
+              title={tx(family)}
+            >
+              {tx(family)}
+            </span>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={onTogglePin}
+          aria-pressed={pinned}
+          aria-label={tx(pinHint)}
+          title={tx(pinHint)}
+          className={`inline-flex size-9 shrink-0 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25 ${pinned
+            ? 'border-primary bg-primary text-on-primary'
+            : 'border-border text-muted hover:border-primary/45 hover:text-ink'
+            }`}
+        >
+          <Pin size={15} strokeWidth={1.5} fill={pinned ? 'currentColor' : 'none'} aria-hidden="true" />
+        </button>
+      </div>
+      {weightOptions && onWeightChange ? (
+        <div role="radiogroup" aria-label={t('ui.AppliedTypeZoneParts.peso-de', { label: tx(label) })} className="mt-3 flex flex-wrap gap-1">
+          {(weightOptions.includes(weight) ? weightOptions : [...weightOptions, weight].sort((x, y) => x - y)).map((option) => (
+            <button
+              key={option}
+              type="button"
+              role="radio"
+              aria-checked={option === weight}
+              onClick={() => onWeightChange(option)}
+              className={`min-h-8 min-w-11 flex-1 rounded-lg px-2 text-chrome-caption tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25 ${option === weight ? 'bg-surface-raised text-ink ring-1 ring-border' : 'text-muted hover:bg-surface-raised hover:text-ink'}`}
+              style={{ fontFamily: stack, fontWeight: option }}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="mt-2">
+          <TypeWeightBadge weight={weight} />
+        </div>
+      )}
     </div>
   );
 }

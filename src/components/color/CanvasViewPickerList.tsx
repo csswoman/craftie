@@ -24,11 +24,14 @@ export function CanvasViewPickerList({
   palette,
   onSelect,
   autoFocusActive = false,
+  ids,
 }: {
   activeId: CanvasViewId;
   palette: string[];
   onSelect: (id: CanvasViewId) => void;
   autoFocusActive?: boolean;
+  /** Limits the list to these views; every view when omitted. */
+  ids?: readonly CanvasViewId[];
 }) {
   const tx = useTx();
   const t = useT();
@@ -36,33 +39,36 @@ export function CanvasViewPickerList({
     {} as Record<CanvasViewId, HTMLButtonElement | null>,
   );
 
+  const views = ids ? CANVAS_VIEWS.filter((view) => ids.includes(view.id)) : CANVAS_VIEWS;
+  const groups = GROUPS.filter((group) => views.some((view) => view.group === group));
+
   useEffect(() => {
     if (autoFocusActive) itemRefs.current[activeId]?.focus();
   }, [autoFocusActive, activeId]);
 
   function handleItemKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>, id: CanvasViewId) {
-    const index = CANVAS_VIEWS.findIndex((view) => view.id === id);
+    const index = views.findIndex((view) => view.id === id);
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       const nextIndex =
-        (index + (event.key === 'ArrowDown' ? 1 : -1) + CANVAS_VIEWS.length) % CANVAS_VIEWS.length;
-      itemRefs.current[CANVAS_VIEWS[nextIndex]!.id]?.focus();
+        (index + (event.key === 'ArrowDown' ? 1 : -1) + views.length) % views.length;
+      itemRefs.current[views[nextIndex]!.id]?.focus();
     }
     if (event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
-      const nextIndex = event.key === 'Home' ? 0 : CANVAS_VIEWS.length - 1;
-      itemRefs.current[CANVAS_VIEWS[nextIndex]!.id]?.focus();
+      const nextIndex = event.key === 'Home' ? 0 : views.length - 1;
+      itemRefs.current[views[nextIndex]!.id]?.focus();
     }
   }
 
   return (
     <div role="menu" aria-label={t('ui.CanvasViewPickerList.vistas-del-lienzo')}>
-      {GROUPS.map((group) => (
-        <div key={group} className={group === 'layout' ? 'mt-1.5' : undefined}>
+      {groups.map((group, groupIndex) => (
+        <div key={group} className={groupIndex > 0 ? 'mt-1.5' : undefined}>
           <p className="px-2.5 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-muted">
             {tx(CANVAS_VIEW_GROUP_LABEL[group])}
           </p>
-          {CANVAS_VIEWS.filter((view) => view.group === group).map((view) => {
+          {views.filter((view) => view.group === group).map((view) => {
             const selected = activeId === view.id;
             return (
               <button
