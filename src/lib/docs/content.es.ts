@@ -14,12 +14,12 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
           'Roles con temas claro/oscuro y estados (Éxito, Advertencia, Peligro).',
           'Contraste WCAG y lectura APCA, con consejos para corregir lo que falla.',
           'Parejas tipográficas, roles de texto y 7 maquetas (Dashboard, Landing, App móvil, Editorial, Tienda…).',
-          'Export: CSS, tokens JSON, DESIGN.md, brand kit, imagen PNG y enlace compartible.',
+          'Export: CSS, Tailwind CSS v4, shadcn/ui, tokens JSON, Tokens Studio, DESIGN.md, brand kit, imagen PNG y enlace compartible.',
         ],
         [
           'Abre `/` → estilo curado, imagen o un HEX propio.',
-          'Asigna roles en panel Colores → «Ver guía de marca».',
-          'Revisa tipografía y maquetas → guarda en Mis proyectos → Exportar.',
+          'Paso 1 · Colores: ajusta la paleta de marca y «Colores del sistema».',
+          'Paso 2 · Tipografía y paso 3 · Guía de marca → guarda en Mis proyectos (menú del nombre del proyecto) → Exportar.',
         ],
         [
           'Las maquetas usan contenido de ejemplo, no tu app completa.',
@@ -52,7 +52,7 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
               'Afinar la escritura — 10 roles tipográficos (Hero, Titular, Cuerpo, Botón…) con peso, tamaño, interlineado y tracking editables.',
               'Previsualizar interfaces — 7 maquetas donde puedes hacer clic para editar el color o el texto.',
               'Guardar y compartir — Mis proyectos, autoguardado y enlace que restaura la paleta.',
-              'Exportar el sistema — CSS, design tokens, Tokens Studio, DESIGN.md, brand kit e imagen PNG.',
+              'Exportar el sistema — CSS, Tailwind CSS v4, shadcn/ui, design tokens, Tokens Studio, DESIGN.md, brand kit e imagen PNG.',
             ],
           },
           {
@@ -88,8 +88,8 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
         'flow',
         'Sobre Craftie',
         'Flujo del estudio',
-        'Cuatro momentos en el mismo workspace.',
-        'Inspiración → ajuste en panel Colores → guía de marca → revisión y export. Tras crear la guía, el botón desaparece y Ctrl/⌘+Enter ya no aplica: el snapshot queda fijado para previews y export.',
+        'Tres pasos en el mismo workspace.',
+        'La cabecera tiene tres pasos: 1 · Colores, 2 · Tipografía y 3 · Guía de marca. Inspiración → ajuste de colores → tipografía → guía de marca y export. Tras crear la guía, el botón desaparece y Ctrl/⌘+Enter ya no aplica: el snapshot queda fijado para previews y export.',
         [],
         [],
         [],
@@ -99,15 +99,15 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
             bullets: [
               'Estado vacío («Empieza por aquí»): «Explorar estilos», subir imagen (JPG/PNG/WebP, máx. 5 MB, solo local) o «Partir de un color (HEX)».',
               'Si ya guardaste proyectos, la pantalla de inicio muestra «Sigue donde lo dejaste» con los últimos tres.',
-              'Cambiar de estilo a imagen o viceversa desde el panel Colores.',
+              'Cambiar de estilo a imagen o viceversa desde «Colores del sistema» (paso Colores).',
             ],
           },
           {
             heading: '2. Ajuste',
             bullets: [
-              'Panel lateral Colores: pestañas Sistema y Acentos; bloque de imagen al inicio.',
-              'Canvas: paleta por columnas, vistas del sistema y maquetas.',
-              'Footer «Ver guía de marca» con progreso (X de 7 roles listos).',
+              'Paso Colores: la paleta de marca ocupa todo el ancho; el cajón inferior «Colores del sistema» guarda las pestañas Sistema y Acentos, el bloque de imagen y los avisos de contraste.',
+              'Barra del lienzo: Paleta · Tonos · Diseños, Barajar, deshacer/rehacer y Visión.',
+              'Botón «Ver guía de marca» al final de «Colores del sistema», con progreso (X de 7 roles listos).',
             ],
           },
           {
@@ -119,7 +119,7 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
           {
             heading: '4. Guardar y exportar',
             bullets: [
-              'El header muestra el nombre del proyecto y su estado (Borrador, Guardando…, Guardado). Clic para abrir Mis proyectos.',
+              'El nombre del proyecto en el header muestra su estado (borrador, Guardando…, guardado en este navegador) y abre un menú con Mis proyectos, Docs, tema y guía rápida.',
               'Menú Exportar en el header cuando existen primary, background y on-background.',
               'Si falta alguno, el botón queda desactivado y explica qué falta.',
             ],
@@ -127,7 +127,7 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
           {
             heading: 'Layout',
             bullets: [
-              'Desktop (≥1280px): barra lateral fija Colores / Tipografía.',
+              'Desktop (≥1024px): Colores usa todo el ancho con el cajón «Colores del sistema»; Tipografía y Guía de marca mantienen la barra lateral.',
               'Móvil/tablet: dock inferior con Imagen, Colores y Tipografía.',
             ],
           },
@@ -178,9 +178,9 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
       page(
         'panel-system',
         'Sobre Craftie',
-        'Panel Colores: Sistema',
+        'Colores del sistema: Sistema',
         'Marca, fundaciones, estados y colores fuente.',
-        'La pestaña Sistema del panel Colores es el centro de edición semántica. «Editar» abre vistas enfocadas con candidatos de imagen, derivación L/C y contraste en vivo.',
+        'La pestaña Sistema del cajón «Colores del sistema» (bajo el lienzo del paso Colores; en móvil, el dock inferior) es el centro de edición semántica. «Editar» abre vistas enfocadas con candidatos de imagen, derivación L/C y contraste en vivo.',
         [],
         [],
         [],
@@ -224,7 +224,7 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
       page(
         'panel-accents',
         'Sobre Craftie',
-        'Panel Colores: Acentos',
+        'Colores del sistema: Acentos',
         'Seis slots para gráficos y destacados.',
         'La pestaña Acentos gestiona 6 colores (Acento 1–6). El primero suele usarse en UI; 2–6 en gráficos. En export pueden aparecer como data-1…data-6.',
         [],
@@ -248,7 +248,7 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
           {
             heading: 'Canvas',
             paragraphs: [
-              'En la vista Colores del lienzo, el toggle «Ver acentos» / «Ver roles» de la toolbar: el 1 se usa en UI; 2–6 en gráficos. En mobile, cambia de vista del lienzo con la pestaña Vista del menú inferior.',
+              'En la vista Paleta, los acentos asignados que no repiten un color de marca aparecen como columnas junto a Primario, Secundario y Acento. Al abrir la pestaña Acentos del cajón, el lienzo muestra los seis slots: el 1 se usa en UI; 2–6 en gráficos. En mobile, cambia de vista del lienzo con la pestaña Vista del menú inferior.',
             ],
           },
         ],
@@ -256,9 +256,9 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
       page(
         'canvas-palette',
         'Sobre Craftie',
-        'Lienzo: paleta de roles',
+        'Lienzo: paleta de marca',
         'Columnas, herramientas y historial en el canvas.',
-        'La vista Colores del canvas muestra columnas por rol (fondo, superficie, texto, primario, secundario, borde; acento en strip aparte). Es un modelo paralelo al panel Sistema: útil para comparar tonos y usar herramientas rápidas.',
+        'La vista Paleta del paso Colores muestra columnas a toda altura para Primario, Secundario y Acento, más los acentos de gráficos asignados que no repiten color. Fondo, superficie, texto y borde se editan en «Colores del sistema».',
         [],
         [],
         [],
@@ -266,7 +266,7 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
           {
             heading: 'Toolbar por columna',
             bullets: [
-              'Bloquear — el rol no cambia al regenerar (por tema claro/oscuro por separado).',
+              'Bloquear — candado siempre visible sobre el hex; el rol no cambia al barajar (por tema claro/oscuro por separado).',
               'Copiar HEX.',
               'Shades — 10 tonos derivados del color.',
               'Info — drawer con nombre NTC, armonías, copiar y sustituir color.',
@@ -277,7 +277,7 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
             heading: 'Contraste en columnas',
             bullets: [
               'Badges Cumple / Parcial / No cumple en cada columna.',
-              'Alerta flotante si la paleta de roles falla AA.',
+              'Los pares bajo AA y «Corregir» aparecen en «Colores del sistema» y la pestaña Colores del header muestra «N por corregir» (en móvil, alerta flotante).',
             ],
           },
           {
@@ -381,7 +381,7 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
         'Sobre Craftie',
         'Tipografía',
         'Parejas, escala y fuentes propias.',
-        'Pestaña Tipografía en la barra lateral: parejas populares y curadas, recomendadas por mood del estilo, filtros por categoría, roles de texto editables y fuente personalizada (Google o archivo local en sesión).',
+        'Paso Tipografía, barra lateral: parejas populares y curadas, recomendadas por mood del estilo, filtros por categoría, roles de texto editables y fuente personalizada (Google o archivo local en sesión).',
         [],
         [],
         [],
@@ -429,8 +429,8 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
         'canvas-views',
         'Sobre Craftie',
         'Vistas del canvas',
-        'Sistema, siete maquetas, ilustración y Pintar.',
-        'El selector agrupa: Paleta (Colores, Pintar), Sistema de diseño, Maquetas y Exploración (Ilustración). Cambia de vista para encontrar conflictos que un swatch aislado no muestra.',
+        'Paleta, Tonos, siete maquetas, ilustración y Pintar.',
+        'En el paso Colores, el control Paleta · Tonos · Diseños cambia la vista; Diseños abre un selector con las siete maquetas, Ilustración y Pintar. Escala tipográfica y Guía de estilo pertenecen a los pasos Tipografía y Guía de marca. Cambia de vista para encontrar conflictos que un swatch aislado no muestra.',
         [],
         [],
         [],
@@ -440,8 +440,8 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
             bullets: [
               'Guía de estilo — muestras de color + tipografía.',
               'Escala tipográfica — jerarquía aplicada.',
-              'Escalas de tonos — rampas de 50 a 900 para Primario, Secundario y Acento; clic en un paso para ajustar luminosidad e intensidad, con su contraste sobre el fondo.',
-              'Colores — roles, derivados y sistema completo.',
+              'Tonos — rampas 50–900 a todo el ancho, una fila por Primario, Secundario y Acento; el anillo marca el tono más cercano al original y un clic ajusta luminosidad e intensidad, con su contraste sobre el fondo.',
+              'Paleta — columnas de los colores de marca.',
             ],
           },
           {
@@ -600,16 +600,16 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
         'help-shortcuts',
         'Sobre Craftie',
         'Ayuda, atajos y reset',
-        'Header, teclado y empezar de nuevo.',
-        'Además de estas docs, el estudio tiene Ayuda rápida en el header y atajos para guía e historial de color.',
+        'Menú del proyecto, teclado y empezar de nuevo.',
+        'Además de estas docs, el menú del nombre del proyecto incluye una guía rápida, y hay atajos para guía e historial de color.',
         [],
         [],
         [],
         [
           {
-            heading: 'Ayuda rápida (header)',
+            heading: 'Guía rápida (menú del proyecto)',
             paragraphs: [
-              'Botón Ayuda: resumen de Inspiración, Colores, Accesibilidad, Tipografía y Exportación. Es distinto de `/docs`.',
+              'Clic en el nombre del proyecto: Mis proyectos, Docs, tema claro/oscuro y un resumen de Inspiración, Colores, Accesibilidad, Tipografía y Exportación. Es distinto de `/docs`.',
             ],
           },
           {
@@ -664,11 +664,11 @@ export const DOCS_GROUPS_ES: DocsGroup[] = [
               '¿Puedo partir de un solo color? Sí: «Partir de un color (HEX)» en la pantalla de inicio.',
               '¿Cómo comparto una paleta? Exportar → Copiar enlace.',
               '¿Puedo instalarlo o usarlo sin conexión? Sí: el navegador ofrece instalarlo y, tras la primera visita, el estudio y las herramientas abren sin red (solo en la versión publicada).',
-              '¿Hay herramientas sueltas? Sí: `/tools/contrast-checker` (verificador de contraste), `/tools/palette-from-image` (paleta desde una imagen) y `/palettes` (galería de paletas que se abren en el estudio).',
+              '¿Hay herramientas sueltas? Sí: `/tools/contrast-checker` (verificador de contraste), `/tools/palette-from-image` (paleta desde una imagen), `/tools/theme-tester` (probador de temas shadcn/ui) y `/palettes` (galería de paletas que se abren en el estudio).',
               '¿Hay interfaz en inglés? Sí: el botón ES/EN del header (o del menú móvil) cambia el idioma y se recuerda en este navegador. Cubre todo el estudio, la documentación y las herramientas.',
               '¿Mi trabajo se pierde al cerrar la pestaña? No: se autoguarda como borrador; guárdalo como proyecto para tener varias versiones.',
               '¿Export bloqueado? Falta primary, background u on-background.',
-              '¿Escalas 50–900 en UI? Sí: vista «Escalas de tonos» en el selector del lienzo. Los ajustes se exportan como primary-500, accent-200…',
+              '¿Escalas 50–900 en UI? Sí: «Tonos» en la barra del paso Colores. Los ajustes se exportan como primary-500, accent-200…',
               '¿Plugin Figma? No; solo JSON Tokens Studio si lo importas tú.',
             ],
           },

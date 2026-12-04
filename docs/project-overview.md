@@ -201,13 +201,12 @@ The objective is to build an original tool informed by design principles, not a 
 
 # Current Status
 
-The project structure and roadmap have been defined.
+All five roadmap phases have a working implementation:
 
-The first implementation target is the WCAG contrast engine, including:
+* **Color engine:** WCAG 2.2 contrast, complementary APCA readings, OKLCH formulas for neutrals, accents and tonal scales, contrast fixes per role or for the whole palette, and color vision simulation.
+* **Select colors:** semantic roles with light and dark themes, locks, shuffle, undo/redo, status colors and a six-slot accent family for charts.
+* **Inspiration:** curated styles, a single HEX color, and image extraction (run in a Web Worker, with manual picking). Image extraction was originally planned for later and is now in place.
+* **Font pairings:** a curated catalog of around 100 pairings, Google Fonts and local fonts, ten editable text roles and a modular type scale.
+* **Save & export:** local projects in IndexedDB with autosave (no Supabase or accounts), a brand guide document, and exports to CSS, Tailwind CSS v4, shadcn/ui, W3C design tokens, Tokens Studio, DESIGN.md, a brand kit JSON, a PNG card and a share link.
 
-* Relative luminance calculation.
-* Contrast ratio calculation.
-* WCAG level evaluation.
-* Unit tests based on public reference values.
-
-Once the accessibility engine is complete and validated, development will continue with harmony analysis and additional color engine features.
+The studio is organized in three header steps: Colors, Typography and Brand guide. The layout is being redesigned step by step; the header and the Colors step are done, and Typography and Brand guide come next. See `CHANGELOG.md` for details.

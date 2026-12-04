@@ -14,7 +14,7 @@ Diseñadores, desarrolladores y creadores que construyen sistemas visuales (pale
 
 ## Product Purpose
 
-Craftie ayuda a generar paletas de color coherentes, evaluar contraste WCAG, recomendar combinaciones tipográficas y exportar guías de marca ligeras. El flujo guía en cinco pasos: inspiración → selección de color → accesibilidad → tipografía → guardar/exportar.
+Craftie ayuda a generar paletas de color coherentes, evaluar contraste WCAG, recomendar combinaciones tipográficas y exportar guías de marca ligeras. El estudio se organiza en tres pasos visibles en la cabecera: 1 · Colores (con la validación de contraste integrada), 2 · Tipografía y 3 · Guía de marca, precedidos por la elección de inspiración (estilo curado, imagen o un HEX) y seguidos de guardar/exportar.
 
 Éxito = decisiones de diseño claras, comprobables y exportables, sin abrumar con jerga innecesaria.
 
@@ -22,14 +22,14 @@ Craftie ayuda a generar paletas de color coherentes, evaluar contraste WCAG, rec
 Craftie es un banco de pruebas: permite probar paletas y tipografías, y verlas aplicadas en distintas vistas, antes de llevarlas a un proyecto real. También genera paletas a partir de imágenes.
 
 ## Operating Context
-Uso en escritorio y móvil. No hay cuentas ni backend de usuario: todo vive en el navegador. Formatos de exportación concretos: sin decidir.
+Uso en escritorio y móvil, en español o inglés. No hay cuentas ni backend de usuario: todo vive en el navegador (proyectos en IndexedDB, borrador y preferencias en localStorage).
 
 ## Capabilities and Constraints
 - Paletas desde cero o a partir de una imagen.
 - Vista previa de paletas y pares tipográficos en distintos tipos de vista.
 - Validación WCAG y exportación de guía de marca ligera.
-- Sin cuentas; persistencia local en el navegador.
-- Formatos de exportación: sin decidir.
+- Sin cuentas; persistencia local en el navegador (Mis proyectos y autoguardado).
+- Formatos de exportación: CSS, Tailwind CSS v4, shadcn/ui, design tokens W3C, Tokens Studio, DESIGN.md, brand kit JSON, imagen PNG y enlace compartible.
 
 ## Evidence on Hand
 Ninguna: no hay casos de uso, testimonios, capturas ni datos reales. No inventarlos.
