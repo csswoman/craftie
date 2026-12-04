@@ -1,10 +1,17 @@
 import { describe, expect, it } from 'vitest';
 
 import { deriveTonalScale } from './tonalScale';
-import { findOutOfOrderSteps, stepContrast, withLightnessAndChroma } from './tonalScaleEdit';
+import { closestTonalStep, findOutOfOrderSteps, stepContrast, withLightnessAndChroma } from './tonalScaleEdit';
 import { hexToOklchChannels } from '../utils/colorMath';
 
 describe('tonal scale editing helpers', () => {
+  it('rings the step nearest the original color', () => {
+    const scale = deriveTonalScale('#1F6F54');
+    expect(closestTonalStep(scale, scale[700])).toBe(700);
+    expect(closestTonalStep(scale, '#FFFFFF')).toBe(50);
+    expect(closestTonalStep(scale, '#000000')).toBe(900);
+  });
+
   it('derived scales are always in order', () => {
     expect(findOutOfOrderSteps(deriveTonalScale('#1F6F54'))).toEqual([]);
     expect(findOutOfOrderSteps(deriveTonalScale('#C2653A'))).toEqual([]);

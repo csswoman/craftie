@@ -1,5 +1,6 @@
 import { TONAL_SCALE_STEPS, type TonalScaleStep } from './tonalScale';
 import { contrastRatio, hexToOklchChannels, oklchChannelsToHex } from '../utils/colorMath';
+import { deltaEOK } from './systemContrastSolver';
 
 export type TonalScaleRow = Record<TonalScaleStep, string>;
 
@@ -29,4 +30,18 @@ export function stepContrast(stepHex: string, surfaceHex: string) {
 export function withLightnessAndChroma(hex: string, lightness: number, chroma: number): string {
   const { h } = hexToOklchChannels(hex);
   return oklchChannelsToHex(Math.min(1, Math.max(0, lightness)), Math.max(0, chroma), h);
+}
+
+/** Step whose color is nearest the original (OKLab distance): the one the grid rings. */
+export function closestTonalStep(scale: TonalScaleRow, originalHex: string): TonalScaleStep {
+  let best: TonalScaleStep = TONAL_SCALE_STEPS[0];
+  let bestDistance = Number.POSITIVE_INFINITY;
+  for (const step of TONAL_SCALE_STEPS) {
+    const distance = deltaEOK(scale[step], originalHex);
+    if (distance < bestDistance) {
+      best = step;
+      bestDistance = distance;
+    }
+  }
+  return best;
 }
