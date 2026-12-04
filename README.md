@@ -1,14 +1,22 @@
 # Craftie
 
-Craftie is a web studio for building brand systems from color, inspiration, and typography. The current workflow takes users from an image or curated style to an editable palette, validates it for legibility, and exports a reusable guide.
+Craftie is a web studio for building brand systems from color, inspiration, and typography. It takes users from a curated style, an image, or a single HEX color to an editable palette, validates it for legibility, pairs it with type, and exports a reusable brand guide. Everything runs in the browser, in Spanish or English, with no account.
 
 ## Screenshots
 
-![Role palette in light theme](docs/screenshots/workspace-light.png)
-![Role palette in dark theme](docs/screenshots/workspace-dark.png)
-![Typography pairings and type scale](docs/screenshots/typography.png)
+![Colors step with the brand palette (dark theme)](docs/screenshots/workspace-dark.png)
+![Colors step with the brand palette (light theme)](docs/screenshots/workspace-light.png)
+![Typography step with pairings and type scale](docs/screenshots/typography.png)
 
 ## What it currently does
+
+### Studio layout
+
+- Three steps in the header: **1 · Colors**, **2 · Typography**, and **3 · Brand guide**. The Colors step shows an «N to fix» badge while system color pairs fail WCAG AA.
+- The project name in the header opens a menu with My projects, Docs, the light/dark theme, and a quick guide; the right side keeps only the language switch (ES/EN) and Export.
+- Colors step: the brand palette (Primary, Secondary, Accent, and any extra chart accents) fills the width, each column with its hex, name, text contrast, and a lock. A toolbar switches between **Palette**, **Tones** (a full-width 50–900 grid per brand color), and **Layouts** (mockups, illustration, and paint), with Shuffle, undo/redo, a color vision simulator, and a summary of colors that pass AA with their text.
+- Foundations, neutral scale, status colors, chart series, source colors, and contrast fixes live in the collapsible **System colors** drawer under the canvas.
+- Typography and Brand guide keep a tools sidebar. On mobile and tablet, tools move to a bottom dock.
 
 ### Inspiration and color extraction
 
@@ -17,7 +25,8 @@ Craftie is a web studio for building brand systems from color, inspiration, and 
 - Validate image inputs and show a preview with the file name.
 - Classify extracted palettes as pastel, vivid, dark, or neutral.
 - Regenerate extraction for the same image and manually change the palette type.
-- Add colors manually using HEX values.
+- Start from a single HEX color, or add colors manually using HEX values.
+- Pick colors from the image by hand; extraction runs in a Web Worker so large photos do not block the page.
 
 ### Color system
 
@@ -25,10 +34,12 @@ Craftie is a web studio for building brand systems from color, inspiration, and 
 - Work with system roles such as background, surface, text, primary, accent, and status colors.
 - Generate neutrals, accents, and variants using OKLCH-based formulas.
 - Edit colors, names, and role assignments from the inspector.
-- Adjust hue, lightness, chroma, and vibrancy with non-destructive controls.
+- Adjust hue, lightness, and chroma with non-destructive controls.
 - Keep source colors, semantic tokens, and derived roles separate.
 - Configure light and dark themes with per-role overrides.
-- View the palette through system, paint, typography, and UI composition views.
+- View the palette as brand columns, tonal scales, seven UI mockups (dashboard, landing, player, analytics, mobile app, editorial, store), an illustration, and paint.
+- Edit colors and text directly from a mockup by clicking an element.
+- Shuffle unlocked roles (Alt+R) and lock the colors you want to keep.
 - Inspect shades, candidates, data series, and color compositions to understand how the system behaves.
 
 ### Accessibility
@@ -36,50 +47,58 @@ Craftie is a web studio for building brand systems from color, inspiration, and 
 - Calculate relative luminance and contrast ratios.
 - Evaluate semantic color pairs against WCAG 2.2.
 - Show compliance states for normal and large text at AA and AAA levels.
-- Suggest OKLCH lightness adjustments to move a color toward the target contrast level.
+- Suggest OKLCH lightness adjustments to move a color toward the target contrast level, per role or for the whole palette at once («Fix all»).
+- Explain each role («Why this color?») with measured facts: origin, hue, lightness, chroma, and required contrast.
+- Simulate protanopia, deuteranopia, tritanopia, and grayscale on the canvas without changing the palette.
 - Show a complementary APCA reading and warn when WCAG and APCA disagree.
 - Preview real text with the palette combinations.
 
 ### Typography
 
-- Browse a curated catalog of around 90 heading and body font pairings.
+- Browse a curated catalog of around 100 heading and body font pairings.
 - Recommend pairings based on the selected style's mood.
 - Filter pairings by characteristics and inspect their metadata.
 - Preview applied typography on the current palette.
 - Pin the heading or body font independently while previewing other pairings.
-- Adjust the base type scale, scale ratio, and heading weight.
+- Adjust the base type scale, scale ratio, spacing, and weights, and tune 10 text roles (hero, headline, body, button…).
+- Preview the type as a scale, a specimen, or an article set in the palette.
 - Load font families from Google Fonts or upload local fonts for headings or body text.
 - Temporarily retain custom fonts and the selected pairing in the browser.
 
-### Guide and export
+### Brand guide and export
 
-- Follow a four-step guided flow: inspiration, role adjustment, generation, and review.
-- Generate a brand guide once the palette is complete and ready for review.
-- Review the palette, contrast, roles, themes, and typography before exporting.
-- Export in multiple formats:
+- Generate a brand guide document: cover, color cards with HEX/RGB/CMYK and tonal scale, type scale, a WCAG contrast matrix, and pieces in use.
+- Export from the header menu:
+  - Copy a share link that restores the palette, or copy the CSS variables.
   - `tokens.css` with light/dark CSS custom properties.
   - `tokens.json` as W3C design tokens.
   - `figma-tokens.json` for Tokens Studio for Figma.
+  - A Tailwind CSS v4 `@theme` block and shadcn/ui `:root` / `.dark` variables.
   - `DESIGN.md` with YAML tokens, CSS custom properties, a role reference table, and usage instructions.
   - `brand-kit.json` containing the palette, roles, typography, metadata, and associated guide.
-- Use the workspace with resizable panels, responsive views, light/dark mode, undo/redo history, and keyboard shortcut help.
+  - A PNG card with the palette and active typography.
+- Open the exported shadcn/ui theme in the theme tester to audit every pair in light and dark.
+
+### Projects and standalone tools
+
+- Autosave the current draft and keep several projects in **My projects**, with thumbnails, rename, duplicate, and delete.
+- Standalone pages: `/tools/contrast-checker`, `/tools/palette-from-image`, `/tools/theme-tester` (shadcn/ui theme tester), `/palettes` (palette gallery), and `/docs` (bilingual documentation).
+- Installable as a web app; after the first visit the studio and tools open offline (production build only).
 
 ## Main workflow
 
-1. Choose a curated style or upload an image.
-2. Review and adjust source colors and semantic roles.
-3. Customize roles, themes, and vibrancy as needed.
-4. Select a font pairing or apply custom fonts.
-5. Generate the brand guide.
-6. Review contrast and typography, then export as CSS, design tokens JSON, Figma tokens, `DESIGN.md`, or `brand-kit.json`.
+1. Start from a curated style, an image, or a HEX color (or reopen a recent project).
+2. **Colors:** adjust the brand palette, lock what you like, shuffle the rest, and review tones and layouts. Fix any pairs flagged in System colors.
+3. **Typography:** pick or pin a font pairing, or apply custom fonts, and tune the scale.
+4. **Brand guide:** review colors, type, and the contrast matrix.
+5. Save the project and export as CSS, Tailwind, shadcn/ui, design tokens, Figma tokens, `DESIGN.md`, `brand-kit.json`, a PNG, or a share link.
 
 ## Persistence and current limitations
 
-- The application currently runs in the browser and does not require an account or backend.
-- Project persistence, cross-device synchronization, and Supabase integration are not implemented yet.
-- Images and local fonts are processed locally; this application does not upload them to a server.
-- Interface preferences, such as dismissing the guide and panel layout, are stored in `localStorage`.
-- Custom fonts and the selected font pairing are retained in the browser's session storage.
+- The application runs in the browser and does not require an account or backend. The only server route proxies the Google Fonts catalog.
+- Saved projects (palette, typography, and thumbnail) are stored in IndexedDB; the autosaved draft, language, and interface preferences in `localStorage`; custom fonts in `sessionStorage`.
+- Cross-device synchronization and accounts are not implemented. Clearing the site data removes everything.
+- Images and local fonts are processed locally; this application does not upload them to a server. The original image and local font files are not stored.
 
 ## Tech stack
 
@@ -88,9 +107,9 @@ Craftie is a web studio for building brand systems from color, inspiration, and 
 - Tailwind CSS 4
 - `culori` for color conversions and operations, including OKLCH
 - A vendored NTC dataset (`lib/vendor`) plus original curated data for color names and styles
-- `next-themes` for light/dark mode
+- `next-themes` for light/dark mode (dark «Graphite» theme by default)
 - `lucide-react` for icons
-- Vitest for unit tests
+- Vitest for unit tests, Playwright and axe-core for end-to-end and accessibility tests
 
 ## Project structure
 
@@ -103,17 +122,22 @@ src/
     font-pairing/              Typography catalog and application
     layout/                    Shell, navigation, panels, shortcuts, and exports
     brand-preview/             Brand mockups and previews
-    style-guide/               Style guide view
+    style-guide/               Brand guide document and style guide views
+    projects/                  My projects drawer and local project storage
+    tools/                     Standalone tools (contrast checker, palette from image, theme tester, gallery)
+    docs/                      In-app documentation shell and demos
     theme/                     Theme provider and toggle
     ui/                        Minimal shared UI primitives
   context/                     Role-palette provider and its focused hooks (history, persistence, actions)
-  lib/browser/                 Browser-dependent adapters
+  lib/browser/                 Browser-dependent adapters (IndexedDB, workers, downloads, storage)
+  lib/docs/                    Documentation content in Spanish and English
 
 lib/
   a11y/                        Accessibility utilities
   color/                       Color engine, roles, themes, contrast, APCA, and previews
-  export/                      Brand kit, design tokens (CSS/W3C/Figma), and DESIGN.md generation
-  studio/                      Studio flow and shortcuts
+  export/                      Brand kit, design tokens (CSS/W3C/Figma), Tailwind, shadcn/ui, and DESIGN.md generation
+  i18n/                        Spanish and English messages and translation helpers
+  studio/                      Studio flow, projects, share links, and shortcuts
   styles/                      Curated inspiration styles
   typography/                  Pairings, filters, scales, and custom fonts
   utils/                       Reusable pure utilities
@@ -143,7 +167,7 @@ pnpm lint                  # Run ESLint
 pnpm typecheck             # Check TypeScript types
 pnpm test                  # Run Vitest tests
 pnpm test:coverage         # Run tests with coverage thresholds for lib/
-pnpm test:e2e              # Playwright end-to-end tests (run pnpm build first)
+pnpm test:e2e              # Playwright end-to-end tests (run pnpm build first, or set E2E_BASE_URL to a running server)
 pnpm test:watch            # Run Vitest in watch mode
 pnpm check:component-size  # Check the 250-line component limit
 pnpm verify                # Run all checks above
@@ -151,7 +175,7 @@ pnpm verify                # Run all checks above
 
 ## Project status
 
-Craftie is in active development. The color engine, role selection and editing, image extraction, typography, accessibility review, and core exports are implemented. The next pending stage is adding project saving and persistence.
+Craftie is in active development. The color engine, role editing, image extraction, typography, accessibility review, local projects, the brand guide, and exports are implemented. The studio layout is being redesigned step by step: the header and the Colors step are done; the Typography and Brand guide steps are next.
 
 ## Originality and license
 

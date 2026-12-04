@@ -13,7 +13,6 @@ import { SelectColorsWorkspaceMain } from '@/components/color/SelectColorsWorksp
 import { EmptyWorkspaceCard } from '@/components/color/EmptyWorkspaceCard';
 import {
   SelectColorsWorkspaceSidebar,
-  ToolsTabToggle,
   useSelectColorsWorkspaceToolSections,
   useToolsTabState,
 } from '@/components/color/SelectColorsWorkspaceSidebar';
@@ -23,6 +22,8 @@ import { workspaceExportProps } from '@/components/color/workspaceExportProps';
 import { StyleGallery } from '@/components/color-engine/StyleGallery';
 import { StudioCanvas } from '@/components/layout/StudioCanvas';
 import { WorkspaceHeader } from '@/components/layout/WorkspaceHeader';
+import { WorkspaceStepTabs, stepForView } from '@/components/layout/WorkspaceStepTabs';
+import { SystemColorsDrawer } from '@/components/color/SystemColorsDrawer';
 import { CanvasViewProvider, useCanvasView } from '@/context/CanvasViewContext';
 import { RolePaletteProvider } from '@/context/RolePaletteContext';
 import { TypeRolesContext } from '@/context/TypeRolesContext';
@@ -54,7 +55,8 @@ function SelectColorsWorkspaceContent() {
   );
   const [myProjectsOpen, setMyProjectsOpen] = useState(false);
   const { activeTab, setActiveTab } = useToolsTabState();
-  const { selectView } = useCanvasView();
+  const { selectView, activeView } = useCanvasView();
+  const isColorsStep = stepForView(activeView) === 'colors';
   const handleToolsTabChange = useCallback((tab: 'colors' | 'typography') => {
     setActiveTab(tab);
     selectView(tab === 'typography' ? 'type-scale' : 'colors');
@@ -109,6 +111,13 @@ function SelectColorsWorkspaceContent() {
     },
   };
   const mobileToolSections = useSelectColorsWorkspaceToolSections(toolSectionsInput, 'mobile');
+  const toolsSidebar = (
+    <SelectColorsWorkspaceSidebar
+      {...toolSectionsInput}
+      activeTab={activeTab}
+      onActiveTabChange={handleToolsTabChange}
+    />
+  );
   const inspirationModal = (
     <InspirationModal
       open={workspace.inspirationModalOpen && !workspace.isReviewPhase}
@@ -134,6 +143,7 @@ function SelectColorsWorkspaceContent() {
         projectName={projects.currentProject?.name ?? null}
         showProject={hasInspirationSource}
         saveStatus={projects.saveStatus}
+        steps={hasInspirationSource ? <WorkspaceStepTabs onSidebarTabChange={setActiveTab} /> : undefined}
         onCraftieHome={workspace.requestCraftieHome}
         onOpenMyProjects={() => setMyProjectsOpen(true)}
         {...workspaceExportProps(workspace)}
@@ -202,14 +212,8 @@ function SelectColorsWorkspaceContent() {
         {sharedChrome}
 
         <StudioCanvas
-          sidebar={
-            <SelectColorsWorkspaceSidebar
-              {...toolSectionsInput}
-              activeTab={activeTab}
-              onActiveTabChange={handleToolsTabChange}
-            />
-          }
-          sidebarHeaderExtra={<ToolsTabToggle activeTab={activeTab} onActiveTabChange={handleToolsTabChange} />}
+          sidebar={isColorsStep ? null : toolsSidebar}
+          footer={isColorsStep ? <SystemColorsDrawer panel={toolsSidebar} /> : undefined}
           mobileToolsDock={<StudioToolsMobileDock sections={mobileToolSections} />}
           main={
             <SelectColorsWorkspaceMain

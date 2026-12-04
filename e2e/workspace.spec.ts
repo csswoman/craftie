@@ -7,49 +7,55 @@ test.describe('workspace', () => {
     await expect(page.getByRole('button', { name: 'Exportar' })).toBeVisible();
   });
 
-  test('starts with a sample role palette and contrast ratings', async ({ page }) => {
-    await expect(page.getByText('Paleta de roles')).toBeVisible();
-    await expect(page.getByRole('button', { name: /^Fondo: .*WCAG/ })).toBeVisible();
-    await expect(page.getByRole('button', { name: /^Texto: .*WCAG/ })).toBeVisible();
+  test('starts with the brand palette and the system colors drawer', async ({ page }) => {
+    await expect(page.getByRole('button', { name: /^Primario: / })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Secundario: / })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Colores del sistema/ })).toBeVisible();
   });
 
-  test('switches between light and dark themes', async ({ page }) => {
-    await page.getByRole('button', { name: 'Cambiar a tema oscuro' }).click();
+  test('switches between light and dark themes from the project menu', async ({ page }) => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.getByRole('button', { name: /^Sin título/ }).click();
     await page.getByRole('button', { name: 'Cambiar a tema claro' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.getByRole('button', { name: 'Cambiar a tema oscuro' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
 
   test('shows font pairings in the typography tab', async ({ page }) => {
-    await page.getByText('Tipografía', { exact: true }).first().click();
+    await page
+      .getByRole('navigation', { name: 'Pasos del proyecto' })
+      .getByRole('button', { name: /Tipografía/ })
+      .filter({ visible: true })
+      .click();
     await expect(page.getByText('Buscar pares tipográficos')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Escala tipográfica' })).toBeVisible();
   });
 
   test('undoes and redoes a palette change', async ({ page }) => {
     const undo = page.getByRole('button', { name: 'Deshacer' });
-    const fondo = page.getByRole('button', { name: /^Fondo: / });
+    const primario = page.getByRole('button', { name: /^Primario: / });
     await expect(undo).toBeDisabled();
 
-    const before = await fondo.getAttribute('aria-label');
+    const before = await primario.getAttribute('aria-label');
     await page.getByRole('button', { name: 'Generar color al azar' }).first().click();
     await expect(undo).toBeEnabled();
-    await expect(fondo).not.toHaveAttribute('aria-label', before ?? '');
+    await expect(primario).not.toHaveAttribute('aria-label', before ?? '');
 
     await undo.click();
-    await expect(fondo).toHaveAttribute('aria-label', before ?? '');
+    await expect(primario).toHaveAttribute('aria-label', before ?? '');
     await page.getByRole('button', { name: 'Rehacer' }).click();
-    await expect(fondo).not.toHaveAttribute('aria-label', before ?? '');
+    await expect(primario).not.toHaveAttribute('aria-label', before ?? '');
   });
 
   test('restores the edited palette after a reload', async ({ page }) => {
-    const fondo = page.getByRole('button', { name: /^Fondo: / });
+    const primario = page.getByRole('button', { name: /^Primario: / });
     await page.getByRole('button', { name: 'Generar color al azar' }).first().click();
-    const edited = await fondo.getAttribute('aria-label');
+    const edited = await primario.getAttribute('aria-label');
 
     await page.waitForTimeout(1000); // autosave is debounced by 500ms
     await page.reload();
-    await expect(page.getByRole('button', { name: /^Fondo: / })).toHaveAttribute(
+    await expect(page.getByRole('button', { name: /^Primario: / })).toHaveAttribute(
       'aria-label',
       edited ?? '',
     );
@@ -61,8 +67,10 @@ test.describe('workspace', () => {
     await expect(page.getByText('CSS variables')).toBeVisible();
   });
 
-  test('lists the source colors in the Colores panel', async ({ page }) => {
-    await expect(page.locator('#tools-panel-colors')).toContainText('#1F6F54');
+  test('lists the source colors in the System colors drawer', async ({ page }) => {
+    await page.getByRole('button', { name: /^Colores del sistema/ }).click();
+    // Source swatches carry their hex in the accessible name, not as visible text.
+    await expect(page.locator('#tools-panel-colors').getByRole('button', { name: /#1F6F54/ })).toBeVisible();
   });
 
   test('keeps the Colores panel populated when starting from a custom HEX', async ({ page }) => {
@@ -71,6 +79,7 @@ test.describe('workspace', () => {
     await page.getByLabel('Partir de un color (HEX)').fill('#3A5BA0');
     await page.getByRole('button', { name: 'Crear paleta' }).click();
 
-    await expect(page.locator('#tools-panel-colors')).toContainText('#3A5BA0');
+    await page.getByRole('button', { name: /^Colores del sistema/ }).click();
+    await expect(page.locator('#tools-panel-colors').getByRole('button', { name: /#3A5BA0/ }).first()).toBeVisible();
   });
 });

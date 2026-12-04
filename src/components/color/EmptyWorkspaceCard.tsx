@@ -2,9 +2,8 @@
 
 import { CaseStudyIntro } from '@/components/layout/CaseStudyIntro';
 import { ImageUploader } from '@/components/color-engine/ImageUploader';
-import { ImagePlus, Palette, Sparkles } from 'lucide-react';
+import { Palette } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { StartOptionIcon } from '@/components/color/StartOptionIcon';
 import { HeroPaletteStrip } from '@/components/color/HeroPaletteStrip';
 import { RecentProjects } from '@/components/color/RecentProjects';
 import { StartFromColorForm } from '@/components/color/StartFromColorForm';
@@ -42,30 +41,26 @@ export function EmptyWorkspaceCard({
   return (
     <section
       aria-labelledby="workspace-empty-title"
-      className="m-auto grid w-full max-w-5xl items-start gap-x-12 gap-y-8 lg:grid-cols-[1.1fr_minmax(0,24rem)] lg:gap-y-10"
+      className="m-auto grid w-full max-w-7xl items-start gap-x-12 gap-y-10 lg:grid-cols-[1.1fr_minmax(0,1fr)] lg:gap-y-14"
     >
       {/* Left: dog illustration + portfolio case-study framing. */}
-      <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+      <div className="flex flex-col items-start text-left">
         {/* eslint-disable-next-line @next/next/no-img-element -- Static public SVG illustration. */}
         <img
           src="/craftie-img.svg"
           alt=""
           width={400}
           height={400}
-          className="mascot-in h-auto w-full max-w-[11rem] select-none sm:max-w-[12rem] lg:-ml-5 lg:max-w-[13rem]"
+          className="mascot-in h-auto w-full max-w-[9rem] select-none sm:max-w-[10rem] lg:-ml-4"
           draggable={false}
         />
-        <div className="-mt-3 w-full lg:-mt-5">
-          {recentProjects.length > 0 ? (
-            <RecentProjects projects={recentProjects} onOpen={onOpenProject} />
-          ) : (
-            <CaseStudyIntro />
-          )}
+        <div className="w-full">
+          <CaseStudyIntro />
         </div>
       </div>
 
       {/* Right: the inspiration action card. */}
-      <div className="w-full max-w-md justify-self-center rounded-xl bg-surface-raised p-6 lg:justify-self-end lg:p-8">
+      <div className="w-full rounded-xl bg-surface-raised p-6 lg:p-8">
         <h2
           id="workspace-empty-title"
           className="text-balance font-display text-[1.75rem] font-medium leading-[1.15] text-ink"
@@ -76,23 +71,25 @@ export function EmptyWorkspaceCard({
           {t('start.lead')}
         </p>
 
-        <Button
-          type="button"
-          variant="primary"
-          className="mt-5 min-h-11 w-full rounded-lg"
-          onClick={onOpenInspiration}
-        >
-          <Palette aria-hidden="true" className="mr-2 size-[18px]" />
-          {t('start.exploreStyles')}
-        </Button>
-
         <div className="mt-7">
-          <p className="mb-3 flex items-center gap-2.5 text-[0.9375rem] font-bold text-ink">
-            <StartOptionIcon>
-              <ImagePlus />
-            </StartOptionIcon>
-            {t('start.uploadImage')}
-          </p>
+          <StartFromColorForm onStart={onStartFromHex} />
+        </div>
+
+        <div className="my-6 flex items-center gap-3 text-sm text-muted" aria-hidden="true">
+          <span className="h-px flex-1 bg-border" />
+          <span>{t('start.or')}</span>
+          <span className="h-px flex-1 bg-border" />
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <button
+            type="button"
+            onClick={onOpenInspiration}
+            className="flex min-h-32 flex-col items-start justify-center gap-3 rounded-lg border border-border bg-bg p-4 text-left transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25"
+          >
+            <Palette aria-hidden="true" className="size-5 text-ink" />
+            <span className="font-bold text-ink">{t('start.exploreStyles')}</span>
+          </button>
           <ImageUploader
             fileName={fileName}
             hasPreview={hasPreview}
@@ -106,27 +103,22 @@ export function EmptyWorkspaceCard({
             showChangeImageControl={false}
           />
         </div>
-
-        <div className="mt-7">
-          <StartFromColorForm onStart={onStartFromHex} />
-        </div>
-        <div className="mt-8">
-          <Button
-            type="button"
-            variant="ghost"
-            className="min-h-11 w-full rounded-lg font-semibold text-primary"
-            onClick={onLoadExample}
-          >
-            <Sparkles aria-hidden="true" className="mr-2 size-[18px]" />
-            {t('start.loadExample')}
-          </Button>
-          <p className="mt-1 text-center text-[0.8125rem] text-muted">{t('start.loadExampleHint')}</p>
-        </div>
+        <Button
+          type="button"
+          variant="ghost"
+          className="mt-5 min-h-11 w-full rounded-lg font-semibold text-primary underline underline-offset-4"
+          onClick={onLoadExample}
+        >
+          {t('start.loadExample')} →
+        </Button>
       </div>
 
       {/* Bottom: sample palette, the only saturated colour on the page. */}
       <div className="lg:col-span-2">
         <HeroPaletteStrip />
+        {recentProjects.length > 0 ? (
+          <div className="mt-10"><RecentProjects projects={recentProjects} onOpen={onOpenProject} /></div>
+        ) : null}
       </div>
     </section>
   );

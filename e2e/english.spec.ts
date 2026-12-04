@@ -40,7 +40,18 @@ test('the studio shows no Spanish text in English across the canvas views', asyn
   await openStudio(page);
   await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible();
 
-  const selector = page.locator('div.hidden.lg\\:block button[aria-haspopup="menu"]').first();
+  for (const segment of ['Tones', 'Palette']) {
+    await page.getByRole('button', { name: segment, exact: true }).click();
+    await page.waitForTimeout(300);
+    for (const text of await collectSpanish(page)) leaks.add(`${segment}: ${text}`);
+  }
+
+  // Layouts: walk every layout through the picker beside the segmented control.
+  await page.getByRole('button', { name: /^Layouts · / }).click();
+  const selector = page
+    .getByRole('group', { name: 'Color view' })
+    .locator('xpath=..')
+    .locator('button[aria-haspopup="menu"]');
   for (let index = 0; index < 12; index++) {
     await selector.click();
     const items = page.getByRole('menuitemradio');
@@ -51,7 +62,7 @@ test('the studio shows no Spanish text in English across the canvas views', asyn
     for (const text of await collectSpanish(page)) leaks.add(`${name}: ${text}`);
   }
 
-  await page.getByRole('tab', { name: 'Typography' }).click();
+  await page.getByRole('navigation', { name: 'Project steps' }).getByRole('button', { name: /Typography/ }).first().click();
   await page.waitForTimeout(500);
   for (const text of await collectSpanish(page)) leaks.add(`typography: ${text}`);
 

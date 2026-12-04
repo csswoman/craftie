@@ -11,18 +11,18 @@ const STEPS_ES = [
     detail: 'Vacío → «Explorar estilos», subir imagen o «Partir de un color».',
   },
   {
-    title: 'Panel Colores',
-    body: 'Sistema (marca, fundaciones, estados) y Acentos (6 slots).',
-    detail: 'Pestañas Sistema / Acentos en la barra lateral.',
+    title: 'Paso 1 · Colores',
+    body: 'Paleta de marca a todo el ancho; Sistema (fundaciones, estados) y Acentos (6 slots) en «Colores del sistema».',
+    detail: 'Paleta · Tonos · Diseños en la barra del lienzo.',
   },
   {
     title: 'Guía de marca',
     body: 'Abre la vista previa con «Ver guía de marca» (Ctrl/⌘+Enter).',
-    detail: 'Progreso «X de 7 listos» en el footer del panel.',
+    detail: 'Progreso «X de 7 listos» al final de «Colores del sistema».',
   },
   {
     title: 'Revisar, guardar y exportar',
-    body: 'Maquetas, tipografía, Mis proyectos y menú Exportar del header.',
+    body: 'Tipografía, maquetas, Mis proyectos (menú del nombre del proyecto) y Exportar.',
     detail: 'Exportar se activa con primary, background y on-background.',
   },
 ] as const;
@@ -34,18 +34,18 @@ const STEPS_EN = [
     detail: 'Empty → "Explore styles", upload image, or "Start from color".',
   },
   {
-    title: 'Colors Panel',
-    body: 'System (brand, foundations, statuses) and Accents (6 slots).',
-    detail: 'System / Accents tabs in the sidebar.',
+    title: 'Step 1 · Colors',
+    body: 'Full-width brand palette; System (foundations, statuses) and Accents (6 slots) in "System colors".',
+    detail: 'Palette · Tones · Layouts in the canvas toolbar.',
   },
   {
     title: 'Brand Guide',
     body: 'Open preview with "View brand guide" (Ctrl/⌘+Enter).',
-    detail: 'Progress "X of 7 ready" in the panel footer.',
+    detail: 'Progress "X of 7 ready" at the end of "System colors".',
   },
   {
     title: 'Review, Save, and Export',
-    body: 'Mockups, typography, My projects, and Export menu in header.',
+    body: 'Typography, mockups, My projects (project name menu), and Export.',
     detail: 'Export enables when primary, background, and on-background exist.',
   },
 ] as const;

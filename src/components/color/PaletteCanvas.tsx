@@ -20,6 +20,10 @@ import { PaletteCanvasNotices } from './PaletteCanvasNotices';
 import { usePaletteCanvasModel } from './usePaletteCanvasModel';
 import { useApplyContrastFix } from './useApplyContrastFix';
 import { PaletteCanvasToolbar } from './PaletteCanvasToolbar';
+import { ColorsStepToolbar } from './ColorsStepToolbar';
+import { useBrandHexes } from './useBrandHexes';
+import { stepForView } from '@/components/layout/WorkspaceStepTabs';
+import { useMinWidthQuery } from '@/lib/browser/useMinWidthQuery';
 import { CanvasVisionFilterDefs, colorVisionStyle } from './CanvasVisionFilter';
 import { CanvasSystemView } from './CanvasSystemView';
 import { PaintPaletteCanvas } from './PaintPaletteCanvas';
@@ -107,32 +111,41 @@ export function PaletteCanvas({
   const details = useCanvasColorDetails({ rolePalette, columns, lockedSet, replaceRole, replaceSemanticToken });
   const canPickFromImage = imagePreviewUrl !== null && onImageSourceColorsChange !== undefined;
   const showImagePicker = imagePickerOpen && canPickFromImage;
+  const isColorsStep = stepForView(activeView) === 'colors';
+  const brandHexes = useBrandHexes(columns);
+  // On wide screens the Colors step lists contrast fixes in the System colors drawer.
+  const noticesInDrawer = useMinWidthQuery(1024) && isColorsStep;
+  const toolbarImageProps = {
+    editable,
+    palette: columns.map((column) => column.hex),
+    imagePreviewUrl,
+    imageFileName,
+    imageFingerprint,
+    isUpdating,
+    previewEditMode: isMockupView ? previewEditMode : undefined,
+    onPreviewEditModeChange: setPreviewEditMode,
+    onSelectView: selectView,
+    onImageFileSelected,
+    onImageRegenerate,
+    imagePickerOpen: showImagePicker,
+    onToggleImagePicker: canPickFromImage ? () => setImagePickerOpen(!showImagePicker) : undefined,
+  };
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      {hasPalette ? (
+      {hasPalette && isColorsStep ? (
+        <ColorsStepToolbar activeView={activeView} brandHexes={brandHexes} {...toolbarImageProps} />
+      ) : hasPalette ? (
         <PaletteCanvasToolbar
           activeView={activeView}
           showAccents={showAccents}
-          editable={editable}
-          palette={columns.map((column) => column.hex)}
-          imagePreviewUrl={imagePreviewUrl}
-          imageFileName={imageFileName}
-          imageFingerprint={imageFingerprint}
-          isUpdating={isUpdating}
-          previewEditMode={isMockupView ? previewEditMode : undefined}
-          onPreviewEditModeChange={setPreviewEditMode}
           onToggleAccents={() => setShowAccents(!showAccents)}
-          onSelectView={selectView}
-          onImageFileSelected={onImageFileSelected}
-          onImageRegenerate={onImageRegenerate}
-          imagePickerOpen={showImagePicker}
-          onToggleImagePicker={canPickFromImage ? () => setImagePickerOpen(!showImagePicker) : undefined}
+          {...toolbarImageProps}
         />
       ) : null}
 
       <div className="relative flex min-h-0 flex-1 flex-col">
-        {hasPalette ? (
+        {hasPalette && !noticesInDrawer ? (
           <PaletteCanvasNotices
             activeTheme={activeTheme}
             reports={contrastReports}

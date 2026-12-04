@@ -137,6 +137,7 @@ test.describe('palette gallery', () => {
 
     await page.getByRole('link', { name: /Abrir en el estudio: Plata editorial/ }).click();
     await expect(page).toHaveURL(/\/(\?style=[^/]*)?$/, { timeout: 20_000 });
+    await page.getByRole('button', { name: /^Colores del sistema/ }).click();
     await expect(page.locator('#tools-panel-colors')).toContainText('#5A4864');
     await expect(page.locator('#tools-panel-colors')).not.toContainText('#1F6F54');
   });
@@ -147,10 +148,8 @@ test.describe('tonal scales', () => {
     await openStudio(page);
     await page.waitForLoadState('networkidle');
 
-    await page.locator('button[aria-haspopup="menu"]').filter({ hasText: 'Colores' }).click();
-    await page.getByRole('menuitemradio', { name: /Escalas de tonos/ }).click();
+    await page.getByRole('button', { name: 'Tonos', exact: true }).click();
 
-    await expect(page.getByRole('heading', { name: 'Escalas de tonos' })).toBeVisible();
     const step = page.getByRole('button', { name: /^Primario 500: / });
     const before = (await step.getAttribute('aria-label'))!.match(/#[0-9A-F]{6}/i)![0];
 

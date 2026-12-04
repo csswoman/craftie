@@ -26,7 +26,7 @@ import {
   SegmentButton,
   SegmentedField,
 } from './AppliedTypeZoneParts';
-import { useT } from '@/context/I18nContext';
+import { useT, useTx } from '@/context/I18nContext';
 
 export type AppliedTypeZoneProps = {
   applied: AppliedTypography;
@@ -86,6 +86,7 @@ export function AppliedTypeZone({
   footer,
 }: AppliedTypeZoneProps) {
   const t = useT();
+  const tx = useTx();
   const readout = buildTypeScaleReadout(base, ratio);
   const levels = useMemo(
     () => buildTypeScaleLevels(base, ratio, largerSteps, smallerSteps),
@@ -107,24 +108,24 @@ export function AppliedTypeZone({
             id="applied-type-heading"
             className="text-chrome-caption font-semibold uppercase tracking-[0.08em] text-primary"
           >{t('ui.AppliedTypeZone.aplicado')}</p>
-          <button
-            type="button"
-            onClick={() => onConfigOpenChange(!configOpen)}
-            aria-pressed={configOpen}
-            aria-expanded={configOpen}
-            aria-label={configOpen ? t('ui.AppliedTypeZone.ocultar-ajustes-de-escala') : t('ui.AppliedTypeZone.mostrar-ajustes-de-escala')}
-            title={configOpen ? t('ui.AppliedTypeZone.ocultar-ajustes-de-escala') : t('ui.AppliedTypeZone.ajustes-de-escala-y-peso')}
-            className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-chrome-caption transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25 ${configOpen
-              ? 'border-primary/45 bg-primary/10 text-primary'
-              : 'border-border bg-bg text-muted hover:border-primary/45 hover:text-primary'
-              }`}
-          >
-            <Settings size={13} strokeWidth={1.5} aria-hidden="true" />
-            <span>{configOpen ? t('ui.AppliedTypeZone.ver-pares') : t('ui.AppliedTypeZone.ajustes-de-texto')}</span>
-          </button>
+          <div role="radiogroup" aria-label={tx('Panel de tipografía')} className="inline-flex shrink-0 rounded-lg bg-surface-raised p-0.5">
+            {[false, true].map((open) => (
+              <button
+                key={open ? 'settings' : 'pairs'}
+                type="button"
+                role="radio"
+                aria-checked={configOpen === open}
+                onClick={() => onConfigOpenChange(open)}
+                className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-chrome-caption font-semibold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25 ${configOpen === open ? 'bg-bg text-ink shadow-(--shadow-float)' : 'text-muted hover:text-ink'}`}
+              >
+                {open ? <Settings size={13} strokeWidth={1.5} aria-hidden="true" /> : null}
+                {open ? tx('Ajustes') : tx('Pares')}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="divide-y divide-border/70 bg-bg px-3">
+        <div className="bg-bg px-3 py-1">
           <RoleRow
             label={t('ui.AppliedTypeZone.titular')}
             family={applied.headingFamily}

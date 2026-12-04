@@ -18,7 +18,7 @@ for (const path of PAGES) {
 
 test('has no serious or critical axe violations in the dark theme', async ({ page }) => {
   await openStudio(page);
-  await page.getByRole('button', { name: 'Cambiar a tema oscuro' }).click();
+  // Graphite (dark) is the default theme.
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   const blocking = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
@@ -37,8 +37,7 @@ test('has no serious or critical axe violations with the export menu open', asyn
 test('has no serious or critical axe violations in the tonal scales view', async ({ page }) => {
   await openStudio(page);
   await page.waitForLoadState('networkidle');
-  await page.locator('button[aria-haspopup="menu"]').filter({ hasText: 'Colores' }).click();
-  await page.getByRole('menuitemradio', { name: /Escalas de tonos/ }).click();
+  await page.getByRole('button', { name: 'Tonos', exact: true }).click();
   await page.getByRole('button', { name: /^Primario 500: / }).click();
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   const blocking = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');

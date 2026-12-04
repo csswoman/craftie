@@ -12,7 +12,8 @@ import { useRolePalette } from '@/context/RolePaletteContext';
 import { RandomColorIcon } from './paletteToolbarIcons';
 import { useT } from '@/context/I18nContext';
 
-export function PaletteRandomizeButton() {
+/** Shuffles every unlocked role. `label` shows a text button instead of the icon. */
+export function PaletteRandomizeButton({ label }: { label?: string } = {}) {
   const t = useT();
   const { rolePalette, lockedRoles, replaceRoles, activeTheme } = useRolePalette();
   const canRandomize = rolePalette !== null && hasUnlockedPaletteRoles(lockedRoles);
@@ -36,14 +37,16 @@ export function PaletteRandomizeButton() {
   return (
     <button
       type="button"
-      aria-label={t('ui.PaletteRandomizeButton.probar-otra-paleta')}
+      aria-label={label ? undefined : t('ui.PaletteRandomizeButton.probar-otra-paleta')}
       aria-keyshortcuts="Alt+R"
       title={t('ui.PaletteRandomizeButton.probar-otra-paleta-alt-r')}
       disabled={!canRandomize}
       onClick={randomize}
-      className="inline-flex size-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-raised hover:text-ink disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25"
+      className={`inline-flex h-11 items-center justify-center rounded-lg transition-colors hover:bg-surface-raised hover:text-ink disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25 ${
+        label ? 'px-3 text-chrome-label font-bold text-ink' : 'w-11 text-muted'
+      }`}
     >
-      <RandomColorIcon />
+      {label ?? <RandomColorIcon />}
     </button>
   );
 }

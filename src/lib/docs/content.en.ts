@@ -14,12 +14,12 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
           'Roles with light/dark themes and statuses (Success, Warning, Danger).',
           'WCAG contrast and APCA reading, with tips to fix issues.',
           'Font pairings, text roles, and 7 mockups (Dashboard, Landing, Mobile app, Editorial, Store…).',
-          'Export: CSS, JSON tokens, DESIGN.md, brand kit, PNG image, and shareable link.',
+          'Export: CSS, Tailwind CSS v4, shadcn/ui, JSON tokens, Tokens Studio, DESIGN.md, brand kit, PNG image, and shareable link.',
         ],
         [
           'Open `/` → curated style, image, or custom HEX.',
-          'Assign roles in Colors panel → "View brand guide".',
-          'Review typography and mockups → save to My projects → Export.',
+          'Step 1 · Colors: adjust the brand palette and "System colors".',
+          'Step 2 · Typography and step 3 · Brand guide → save to My projects (project name menu) → Export.',
         ],
         [
           'Mockups use sample content, not your complete application.',
@@ -52,7 +52,7 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
               'Fine-tune typography — 10 typographic roles (Hero, Headline, Body, Button…) with editable weight, size, line height, and letter spacing.',
               'Preview interfaces — 7 mockups where you can click to edit color or text.',
               'Save and share — My projects, autosave, and a link that restores the palette.',
-              'Export the system — CSS, design tokens, Tokens Studio, DESIGN.md, brand kit, and PNG image.',
+              'Export the system — CSS, Tailwind CSS v4, shadcn/ui, design tokens, Tokens Studio, DESIGN.md, brand kit, and PNG image.',
             ],
           },
           {
@@ -88,8 +88,8 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
         'flow',
         'About Craftie',
         'Studio workflow',
-        'Four stages in the same workspace.',
-        'Inspiration → adjustment in Colors panel → brand guide → review and export. After creating the guide, the button disappears and Ctrl/⌘+Enter no longer applies: the snapshot is locked for previews and export.',
+        'Three steps in the same workspace.',
+        'The header has three steps: 1 · Colors, 2 · Typography, and 3 · Brand guide. Inspiration → color adjustment → typography → brand guide and export. After creating the guide, the button disappears and Ctrl/⌘+Enter no longer applies: the snapshot is locked for previews and export.',
         [],
         [],
         [],
@@ -99,15 +99,15 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
             bullets: [
               'Empty state ("Start here"): "Explore styles", upload image (JPG/PNG/WebP, max 5 MB, local only), or "Start from a color (HEX)".',
               'If you previously saved projects, the home screen displays "Pick up where you left off" with the last three.',
-              'Switch between style and image from the Colors panel.',
+              'Switch between style and image from "System colors" (Colors step).',
             ],
           },
           {
             heading: '2. Adjustment',
             bullets: [
-              'Colors sidebar panel: System and Accents tabs; image block at top.',
-              'Canvas: column palette, system views, and mockups.',
-              'Footer "View brand guide" with progress (X of 7 roles ready).',
+              'Colors step: the brand palette fills the width; the "System colors" drawer at the bottom holds the System and Accents tabs, the image block, and contrast notices.',
+              'Canvas toolbar: Palette · Tones · Layouts, Shuffle, undo/redo, and Vision.',
+              '"View brand guide" button at the end of "System colors", with progress (X of 7 roles ready).',
             ],
           },
           {
@@ -119,7 +119,7 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
           {
             heading: '4. Save and export',
             bullets: [
-              'The header displays project name and save status (Draft, Saving…, Saved). Click to open My projects.',
+              'The project name in the header shows its status (draft, Saving…, saved in this browser) and opens a menu with My projects, Docs, theme, and the quick guide.',
               'Export menu in header when primary, background, and on-background exist.',
               'If any is missing, the button remains disabled and explains what is missing.',
             ],
@@ -127,7 +127,7 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
           {
             heading: 'Layout',
             bullets: [
-              'Desktop (≥1280px): fixed sidebar for Colors / Typography.',
+              'Desktop (≥1024px): Colors uses the full width with the "System colors" drawer; Typography and Brand guide keep the sidebar.',
               'Mobile/tablet: bottom dock with Image, Colors, and Typography.',
             ],
           },
@@ -178,9 +178,9 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
       page(
         'panel-system',
         'About Craftie',
-        'Colors panel: System',
+        'System colors: System',
         'Brand, foundations, statuses, and source colors.',
-        'The System tab in the Colors panel is the hub for semantic editing. "Edit" opens focused views with image candidates, L/C derivation, and live contrast.',
+        'The System tab of the "System colors" drawer (under the Colors step canvas; the bottom dock on mobile) is the hub for semantic editing. "Edit" opens focused views with image candidates, L/C derivation, and live contrast.',
         [],
         [],
         [],
@@ -224,7 +224,7 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
       page(
         'panel-accents',
         'About Craftie',
-        'Colors panel: Accents',
+        'System colors: Accents',
         'Six slots for graphics and highlights.',
         'The Accents tab manages 6 colors (Accent 1–6). The first is typically used in UI; 2–6 in charts and data. In export they can appear as data-1…data-6.',
         [],
@@ -248,7 +248,7 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
           {
             heading: 'Canvas',
             paragraphs: [
-              'In the Colors canvas view, the "View accents" / "View roles" toolbar toggle switches views: 1 is used in UI; 2–6 in graphics. On mobile, switch canvas views with the View tab in the bottom dock.',
+              'In the Palette view, assigned accents that do not repeat a brand color appear as columns next to Primary, Secondary, and Accent. Opening the Accents tab in the drawer shows all six slots on the canvas: 1 is used in UI; 2–6 in graphics. On mobile, switch canvas views with the View tab in the bottom menu.',
             ],
           },
         ],
@@ -256,9 +256,9 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
       page(
         'canvas-palette',
         'About Craftie',
-        'Canvas: role palette',
+        'Canvas: brand palette',
         'Columns, tools, and history on the canvas.',
-        'The Colors view of the canvas displays columns per role (background, surface, text, primary, secondary, border; accent in a separate strip). It is a parallel model to the System panel: handy for comparing tones and using quick tools.',
+        'The Palette view of the Colors step shows full-height columns for Primary, Secondary, and Accent, plus assigned chart accents that do not repeat a color. Background, surface, text, and border are edited in "System colors".',
         [],
         [],
         [],
@@ -266,7 +266,7 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
           {
             heading: 'Per-column toolbar',
             bullets: [
-              'Lock — role does not change when regenerating (separately for light/dark theme).',
+              'Lock — always-visible lock above the hex; the role does not change when shuffling (separately for light/dark theme).',
               'Copy HEX.',
               'Shades — 10 derived tones of the color.',
               'Info — drawer with NTC name, harmonies, copy, and replace color.',
@@ -277,7 +277,7 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
             heading: 'Contrast on columns',
             bullets: [
               'Pass / Partial / Fail badges on each column.',
-              'Floating alert if the role palette fails AA.',
+              'Pairs below AA and "Fix" appear in "System colors", and the Colors tab in the header shows "N to fix" (a floating alert on mobile).',
             ],
           },
           {
@@ -381,7 +381,7 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
         'About Craftie',
         'Typography',
         'Pairings, scale, and custom fonts.',
-        'Typography tab in sidebar: popular and curated pairings, style mood recommendations, category filters, editable text roles, and custom font support (Google Fonts or local session file).',
+        'Typography step, sidebar: popular and curated pairings, style mood recommendations, category filters, editable text roles, and custom font support (Google Fonts or local session file).',
         [],
         [],
         [],
@@ -429,8 +429,8 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
         'canvas-views',
         'About Craftie',
         'Canvas views',
-        'System, seven mockups, illustration, and Paint.',
-        'The view selector groups: Palette (Colors, Paint), Design system, Mockups, and Exploration (Illustration). Switch views to find conflicts an isolated swatch never reveals.',
+        'Palette, Tones, seven mockups, illustration, and Paint.',
+        'In the Colors step, the Palette · Tones · Layouts control switches views; Layouts opens a picker with the seven mockups, Illustration, and Paint. Type scale and Style guide belong to the Typography and Brand guide steps. Switch views to find conflicts an isolated swatch never reveals.',
         [],
         [],
         [],
@@ -440,8 +440,8 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
             bullets: [
               'Style guide — color swatches + typography.',
               'Type scale — applied typographic hierarchy.',
-              'Tonal scales — 50 to 900 ramps for Primary, Secondary, and Accent; click a step to adjust lightness and chroma with background contrast.',
-              'Colors — roles, derived colors, and full system.',
+              'Tones — full-width 50–900 ramps, one row each for Primary, Secondary, and Accent; the ring marks the tone nearest the original and a click adjusts lightness and chroma, with background contrast.',
+              'Palette — columns for the brand colors.',
             ],
           },
           {
@@ -600,16 +600,16 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
         'help-shortcuts',
         'About Craftie',
         'Help, shortcuts, and reset',
-        'Header, keyboard, and starting over.',
-        'Beyond these docs, the studio includes Quick Guide in the header and shortcuts for brand guide and color history.',
+        'Project menu, keyboard, and starting over.',
+        'Beyond these docs, the project name menu includes a quick guide, and there are shortcuts for the brand guide and color history.',
         [],
         [],
         [],
         [
           {
-            heading: 'Quick guide (header)',
+            heading: 'Quick guide (project menu)',
             paragraphs: [
-              'Help button: summary of Inspiration, Colors, Accessibility, Typography, and Export. Distinct from `/docs`.',
+              'Click the project name: My projects, Docs, light/dark theme, and a summary of Inspiration, Colors, Accessibility, Typography, and Export. Distinct from `/docs`.',
             ],
           },
           {
@@ -664,11 +664,11 @@ export const DOCS_GROUPS_EN: DocsGroup[] = [
               'Can I start from a single color? Yes: "Start from a color (HEX)" on the home screen.',
               'How do I share a palette? Export → Copy link.',
               'Can I install or use offline? Yes: browser offers installation and, after first visit, studio and tools load offline (in production build).',
-              'Are there standalone tools? Yes: `/tools/contrast-checker`, `/tools/palette-from-image`, and `/palettes`.',
+              'Are there standalone tools? Yes: `/tools/contrast-checker`, `/tools/palette-from-image`, `/tools/theme-tester` (shadcn/ui theme tester), and `/palettes`.',
               'Is English available? Yes: the ES/EN button in the header (or mobile menu) switches language and remembers your preference in this browser across the studio, docs, and tools.',
               'Is work lost when closing tab? No: autosaved as draft; save as project to keep multiple versions.',
               'Export disabled? Missing primary, background, or on-background.',
-              'Tonal 50–900 scales in UI? Yes: "Tonal scales" view in canvas selector. Adjustments export as primary-500, accent-200…',
+              'Tonal 50–900 scales in UI? Yes: "Tones" in the Colors step toolbar. Adjustments export as primary-500, accent-200…',
               'Figma plugin? No; manual Tokens Studio JSON import only.',
             ],
           },

@@ -1,24 +1,17 @@
 'use client';
 
 import { BookOpen, FolderOpen } from 'lucide-react';
-
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import { ExportMenu } from '@/components/layout/ExportMenu';
+import { ProjectMenu } from '@/components/layout/ProjectMenu';
 import { WorkspaceMobileMenu } from '@/components/layout/WorkspaceMobileMenu';
 import { HELP_ITEMS, HintIcon } from '@/components/layout/workspaceHelp';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { LanguageToggle } from '@/components/layout/LanguageToggle';
 import type { ProjectSaveStatus } from '@/components/projects/useLocalProjects';
 import { useT } from '@/context/I18nContext';
-import type { MessageKey } from '@lib/i18n/translate';
-
-const SAVE_STATUS_KEY: Record<ProjectSaveStatus, MessageKey> = {
-  idle: 'header.draft',
-  saving: 'header.saving',
-  saved: 'header.saved',
-  error: 'header.saveError',
-};
 
 export type WorkspaceHeaderProps = {
   canExport: boolean;
@@ -26,6 +19,8 @@ export type WorkspaceHeaderProps = {
   /** False on the empty home: there is no project to name or save yet. */
   showProject: boolean;
   saveStatus: ProjectSaveStatus;
+  /** Step navigation (Colors · Typography · Brand guide), shown once a project exists. */
+  steps?: ReactNode;
   onCraftieHome: () => void;
   onOpenMyProjects: () => void;
   onExportCss: () => void;
@@ -46,6 +41,7 @@ export function WorkspaceHeader({
   projectName,
   showProject,
   saveStatus,
+  steps,
   onCraftieHome,
   onOpenMyProjects,
   onExportCss,
@@ -80,61 +76,59 @@ export function WorkspaceHeader({
 
   return (
     <header className="relative z-sticky shrink-0 border-b border-border bg-bg">
-      <div className="flex min-h-14 items-center justify-between gap-3 px-4 py-2 xl:px-5">
-        <button
-          type="button"
-          onClick={onCraftieHome}
-          aria-label={t('header.home')}
-          className="shrink-0 text-ink transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25"
-        >
-          <h1 className="font-display text-(--chrome-text-display) font-medium leading-none">{t('ui.WorkspaceHeader.craftie')}</h1>
-        </button>
-
-        {showProject ? (
+      <div className="flex min-h-16 items-stretch justify-between gap-3 px-4 xl:px-6">
+        <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
-            onClick={onOpenMyProjects}
-            title={projectName ? t('header.openProjects') : t('header.saveAsProject')}
-            className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg px-2 text-chrome-label text-muted transition-colors hover:bg-surface-raised hover:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25 sm:flex-none sm:justify-start"
+            onClick={onCraftieHome}
+            aria-label={t('header.home')}
+            className="shrink-0 text-ink transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25"
           >
-            <span className="truncate font-semibold text-ink">{projectName ?? t('header.untitled')}</span>
-            <span role="status" className={`shrink-0 ${saveStatus === 'error' ? 'font-semibold text-fail' : ''}`}>
-              · {projectName ? t(SAVE_STATUS_KEY[saveStatus]) : t('header.draft')}
-            </span>
+            <h1 className="font-display text-(--chrome-text-display) font-medium leading-none">{t('ui.WorkspaceHeader.craftie')}</h1>
           </button>
-        ) : null}
+          {showProject ? (
+            <>
+              <span aria-hidden="true" className="text-chrome-label text-faint">/</span>
+              <ProjectMenu projectName={projectName} saveStatus={saveStatus} onOpenMyProjects={onOpenMyProjects} />
+            </>
+          ) : null}
+        </div>
 
-        <div className="flex min-w-0 items-center justify-end gap-1">
+        {steps ? <div className="hidden min-w-0 flex-1 justify-center self-stretch md:flex">{steps}</div> : null}
+
+        <div className="flex min-w-0 items-center justify-end gap-2">
           <nav aria-label={t('header.actionsAria')} className="hidden min-w-0 items-center justify-end gap-1 sm:flex">
             <LanguageToggle />
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={onOpenMyProjects}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2.5 py-2 text-chrome-label font-semibold text-muted transition-colors hover:bg-surface-raised hover:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25 sm:px-3"
-            >
-              <FolderOpen className="size-4" aria-hidden="true" strokeWidth={1.8} />
-              <span>{t('header.myProjects')}</span>
-            </button>
-            <Link
-              href="/docs"
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2.5 py-2 text-chrome-label font-semibold text-muted transition-colors hover:bg-surface-raised hover:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25 sm:px-3"
-            >
-              <BookOpen className="size-4" aria-hidden="true" strokeWidth={1.8} />
-              <span>{t('header.docs')}</span>
-            </Link>
-            <WorkspaceHelpTooltip />
-            {canExport ? (
+            {!showProject ? (
               <>
-                <div className="ml-1 hidden h-7 w-px bg-border sm:block" aria-hidden="true" />
-                <div className="ml-1">{exportMenu}</div>
+                <ThemeToggle />
+                <button
+                  type="button"
+                  onClick={onOpenMyProjects}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-chrome-label font-semibold text-muted transition-colors hover:bg-surface-raised hover:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25"
+                >
+                  <FolderOpen className="size-4" aria-hidden="true" strokeWidth={1.8} />
+                  <span>{t('header.myProjects')}</span>
+                </button>
+                <Link
+                  href="/docs"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-chrome-label font-semibold text-muted transition-colors hover:bg-surface-raised hover:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25"
+                >
+                  <BookOpen className="size-4" aria-hidden="true" strokeWidth={1.8} />
+                  <span>{t('header.docs')}</span>
+                </Link>
+                <WorkspaceHelpTooltip />
               </>
             ) : null}
+            {canExport ? <div className="ml-1">{exportMenu}</div> : null}
           </nav>
           {canExport ? <div className="sm:hidden">{exportMenu}</div> : null}
           <WorkspaceMobileMenu onOpenMyProjects={onOpenMyProjects} />
         </div>
       </div>
+      {steps ? (
+        <div className="flex overflow-x-auto border-t border-line px-2 md:hidden">{steps}</div>
+      ) : null}
     </header>
   );
 }

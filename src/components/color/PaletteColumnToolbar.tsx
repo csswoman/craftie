@@ -22,6 +22,8 @@ type PaletteColumnToolbarProps = {
   hoverGroup?: 'column' | 'slot';
   alwaysVisible?: boolean;
   layout?: 'overlay' | 'inline';
+  /** The column shows its own lock button, so the toolbar leaves it out. */
+  hideLock?: boolean;
   onToggleLock: () => void;
   onMoveLeft: () => void;
   onMoveRight: () => void;
@@ -47,6 +49,7 @@ export function PaletteColumnToolbar({
   hoverGroup = 'column',
   alwaysVisible = false,
   layout = 'overlay',
+  hideLock = false,
   onToggleLock,
   onMoveLeft,
   onMoveRight,
@@ -150,7 +153,7 @@ export function PaletteColumnToolbar({
           <InfoIcon />
         </PaletteToolbarIconButton>
 
-        {editable ? (
+        {editable && !hideLock ? (
           <PaletteToolbarIconButton
             label={locked ? t('ui.PaletteColumnToolbar.desbloquear-color') : t('ui.PaletteColumnToolbar.bloquear-color')}
             active={locked}

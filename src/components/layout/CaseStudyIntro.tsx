@@ -8,8 +8,6 @@ const CASE_STUDY_PILLARS = [
   { termKey: 'start.pillar3', detailKey: 'start.pillar3Desc' },
 ] as const;
 
-/** Swatch dots echo the sample palette strip (decorative; never carry meaning). */
-const PILLAR_DOTS = ['#5fb7ab', '#f2b49a', '#f3d98b'] as const;
 
 /**
  * Welcoming intro shown on the empty home screen, beside the dog illustration
@@ -31,18 +29,17 @@ export function CaseStudyIntro() {
         {t('start.subhead')}
       </p>
 
-      <dl className="mt-7 grid gap-5 text-left sm:grid-cols-3 lg:grid-cols-1 lg:gap-4">
+      <dl className="mt-7 grid gap-4 text-left">
         {CASE_STUDY_PILLARS.map((pillar, index) => (
           <div key={pillar.termKey}>
             <dt className="flex items-center text-left gap-2.5 font-body text-chrome-body font-semibold text-ink">
               <span
                 aria-hidden="true"
-                className="size-3 shrink-0 rounded-[3px]"
-                style={{ backgroundColor: PILLAR_DOTS[index] }}
-              />
+                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-raised text-sm font-bold text-ink"
+              >{index + 1}</span>
               {t(pillar.termKey)}
             </dt>
-            <dd className="mt-0.5 text-pretty text-[0.875rem] leading-snug text-muted pl-5 text-left">
+            <dd className="mt-0.5 text-pretty text-[0.875rem] leading-snug text-muted pl-[2.625rem] text-left">
               {t(pillar.detailKey)}
             </dd>
           </div>
