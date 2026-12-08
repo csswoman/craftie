@@ -48,11 +48,12 @@ export type { RolePaletteContextValue, TokenEditPreview };
 
 type RolePaletteProviderProps = {
   children: ReactNode;
+  offerDraft?: boolean;
 };
 
 const RolePaletteContext = createContext<RolePaletteContextValue | null>(null);
 
-export function RolePaletteProvider({ children }: RolePaletteProviderProps) {
+export function RolePaletteProvider({ children, offerDraft = false }: RolePaletteProviderProps) {
   const { resolvedTheme, setTheme } = useTheme();
   // Derive from next-themes so cold start (e.g. persisted dark) stays aligned
   // without syncing via an effect.
@@ -97,12 +98,13 @@ export function RolePaletteProvider({ children }: RolePaletteProviderProps) {
     setPreviewVibrancyState(snapshot.savedVibrancy);
   }, [setEditHistory]);
 
-  const { getShareSnapshot, setSnapshotExtras, restoredExtras, restoreExtras } =
+  const { getShareSnapshot, setSnapshotExtras, restoredExtras, restoreExtras, pendingDraft, forgetPendingDraft } =
     useWorkspacePersistence({
       editable,
       extractedColors,
       paletteType,
       illustrationSeed,
+      offerDraft,
       onHydrate: restoreSnapshotState,
     });
 
@@ -181,6 +183,8 @@ export function RolePaletteProvider({ children }: RolePaletteProviderProps) {
       applySnapshot,
       setSnapshotExtras,
       restoredExtras,
+      pendingDraft,
+      forgetPendingDraft,
     }),
     [
       derived,
@@ -208,6 +212,8 @@ export function RolePaletteProvider({ children }: RolePaletteProviderProps) {
       applySnapshot,
       setSnapshotExtras,
       restoredExtras,
+      pendingDraft,
+      forgetPendingDraft,
     ],
   );
 

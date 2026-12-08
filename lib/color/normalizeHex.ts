@@ -1,4 +1,4 @@
-import { formatHex, parse } from 'culori';
+import { clampChroma, formatHex, parse } from 'culori';
 
 function hasTransparency(color: { alpha?: number; mode?: string }): boolean {
   if (color.mode === 'transparent') {
@@ -8,31 +8,49 @@ function hasTransparency(color: { alpha?: number; mode?: string }): boolean {
   return typeof color.alpha === 'number' && color.alpha < 1;
 }
 
+const PERCEPTUAL_MODES = new Set(['oklch', 'oklab', 'lch', 'lab']);
+
 /**
- * Normalizes a color string to uppercase #RRGGBB.
+ * Normalizes any opaque CSS color (HEX, oklch(), rgb(), hsl(), named) to uppercase #RRGGBB.
  */
 export function normalizeHex(input: string): string {
   if (typeof input !== 'string' || input.trim() === '') {
     throw new Error('Invalid color input: expected a non-empty string');
   }
 
-  const parsed = parse(input.trim());
+  const trimmed = input.trim();
+  const parsed = parse(trimmed);
 
   if (parsed === undefined) {
-    throw new Error(`Unable to parse color: "${input.trim()}"`);
+    throw new Error(`Unable to parse color: "${trimmed}"`);
   }
 
   if (hasTransparency(parsed)) {
-    throw new Error(`Unsupported alpha/transparency in color: "${input.trim()}"`);
+    throw new Error(`Unsupported alpha/transparency in color: "${trimmed}"`);
   }
 
-  const hex = formatHex(parsed);
+  const gamutSafe = PERCEPTUAL_MODES.has(parsed.mode)
+    ? clampChroma(parsed, 'oklch')
+    : parsed;
+
+  const hex = formatHex(gamutSafe);
 
   if (hex === undefined) {
-    throw new Error(`Unable to format color as hex: "${input.trim()}"`);
+    throw new Error(`Unable to format color as hex: "${trimmed}"`);
   }
 
   return hex.toUpperCase();
+}
+
+/**
+ * Parses a color string (HEX, oklch(), rgb(), etc.) to uppercase #RRGGBB, or returns null when invalid.
+ */
+export function tryParseColorToHex(input: string): string | null {
+  try {
+    return normalizeHex(input);
+  } catch {
+    return null;
+  }
 }
 
 export function isValidOpaqueHex(input: string): boolean {

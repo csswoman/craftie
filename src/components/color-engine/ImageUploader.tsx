@@ -1,6 +1,7 @@
 'use client';
 
 import { useId } from 'react';
+import { ImagePlus } from 'lucide-react';
 
 import type { PaletteType } from '@lib/color/paletteClassification';
 
@@ -19,6 +20,7 @@ export type ImageUploaderProps = {
   showDropzone?: boolean;
   showChangeImageControl?: boolean;
   previewVariant?: 'default' | 'compact';
+  compactTile?: boolean;
   paletteType?: PaletteType | null;
   paletteTypeOverride?: PaletteType | null;
   onPaletteTypeChange?: (type: PaletteType | null) => void;
@@ -43,6 +45,7 @@ export function ImageUploader({
   showDropzone = true,
   showChangeImageControl = true,
   previewVariant = 'default',
+  compactTile = false,
   paletteType = null,
   paletteTypeOverride = null,
   onPaletteTypeChange,
@@ -75,16 +78,18 @@ export function ImageUploader({
       aria-label={t('ui.ImageUploader.subir-imagen-de-inspiracion')}
       aria-busy={isLoading}
       className={
-        isEmbedded
-          ? showHeader
-            ? 'mt-6 space-y-3'
-            : 'space-y-3'
-          : 'rounded-lg border border-border bg-surface p-5'
+        compactTile
+          ? 'flex h-full flex-col'
+          : isEmbedded
+            ? showHeader
+              ? 'mt-6 space-y-3'
+              : 'space-y-3'
+            : 'rounded-lg border border-border bg-surface p-5'
       }
     >
       {showHeader ? (
         <div>
-          <h2 className={`font-semibold text-ink ${isEmbedded ? 'text-[0.9375rem]' : 'text-base'}`}>{t('ui.ImageUploader.inspiracion-desde-imagen')}</h2>
+          <h2 className={`font-semibold text-ink ${isEmbedded ? 'text-chrome-body' : 'text-base'}`}>{t('ui.ImageUploader.inspiracion-desde-imagen')}</h2>
           <p className="mt-1 text-[0.8125rem] leading-relaxed text-muted">{t('ui.ImageUploader.sube-una-imagen-local-para')}</p>
         </div>
       ) : null}
@@ -133,13 +138,39 @@ export function ImageUploader({
         name="inspiration-image"
         accept=".jpg,.jpeg,.png,.webp"
         onChange={handleFileChange}
-        className="sr-only"
+        className="peer sr-only"
       />
 
-      {showDropzone ? (
+      {showDropzone && compactTile && !hasPreview ? (
+        <label
+          htmlFor={inputId}
+          className="flex min-h-36 flex-1 cursor-pointer flex-col justify-between gap-3 rounded-md border border-dashed border-border-control bg-bg p-4 text-left transition-colors hover:bg-surface peer-focus-visible:outline-none peer-focus-visible:ring-[3px] peer-focus-visible:ring-primary/25"
+          onDragOver={(event) => {
+            event.preventDefault();
+          }}
+          onDrop={(event) => {
+            event.preventDefault();
+            const file = event.dataTransfer.files[0];
+            if (file) onFileSelected(file);
+          }}
+        >
+          <div>
+            <div className="flex items-center gap-2.5">
+              <ImagePlus aria-hidden="true" className="size-5 shrink-0 text-ink" />
+              <span className="text-chrome-body font-bold text-ink">{t('start.uploadImage')}</span>
+            </div>
+            <p className="mt-1 text-chrome-label text-muted">{t('start.uploadHint')}</p>
+          </div>
+          <p className="text-chrome-caption font-medium text-muted">
+            {t('ui.ImageUploader.jpg-png-o-webp-maximo')}
+          </p>
+        </label>
+      ) : null}
+
+      {showDropzone && !(compactTile && !hasPreview) ? (
         <div
           className={`rounded-md border border-dashed px-4 ${isEmbedded ? 'py-4' : 'py-6'} transition-colors ${
-            hasPreview ? 'mt-3 border-border bg-bg' : `${showHeader ? 'mt-4' : ''} border-border bg-bg`
+            hasPreview ? 'mt-3 border-border-control bg-bg' : `${showHeader ? 'mt-4' : ''} border-border-control bg-bg`
           }`}
           onDragOver={(event) => {
             event.preventDefault();
@@ -147,7 +178,7 @@ export function ImageUploader({
           onDrop={handleDrop}
         >
           <div className="flex flex-col items-center gap-3 text-center">
-            <p className="text-[0.9375rem] text-ink">
+            <p className="text-chrome-body text-ink">
               {hasPreview ? t('ui.ImageUploader.arrastra-otra-imagen-o') : t('ui.ImageUploader.arrastra-una-imagen-aqui-o')}
               <label
                 htmlFor={inputId}

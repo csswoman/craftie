@@ -102,4 +102,6 @@ export type RolePaletteContextValue = {
   setSnapshotExtras: (extras: SnapshotExtras) => void;
   /** Set whenever a snapshot is restored; the controller re-applies it to its own state. */
   restoredExtras: RestoredSnapshotExtras | null;
+  pendingDraft: WorkspaceSnapshot | null;
+  forgetPendingDraft: () => void;
 };

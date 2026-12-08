@@ -54,9 +54,11 @@ test.describe('language', () => {
     await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
-    // The example palette is not autosaved, so a reload returns to the (English) start screen.
+    await page.waitForFunction(() => localStorage.getItem('craftie:workspace-snapshot') !== null);
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('dialog', { name: 'Continue your work?' })).toBeVisible();
+    await page.keyboard.press('Escape');
     await expect(page.getByRole('button', { name: 'Switch language to Español' })).toBeVisible();
   });
 

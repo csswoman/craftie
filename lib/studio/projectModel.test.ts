@@ -83,6 +83,11 @@ describe('createProject / validateProject round-trip', () => {
 
   it('validates a project whose snapshot is a plain object', () => {
     const project = createProject('Marca', snapshot(), { id: 'p1', now: 2000 })!;
+    expect(validateProject(project)?.snapshot).toEqual(project.snapshot);
+  });
+
+  it('validates a project whose snapshot is a versioned object', () => {
+    const project = createProject('Marca', snapshot(), { id: 'p1', now: 2000 })!;
     const envelope = { version: 1, ...project.snapshot };
     const result = validateProject({ ...project, snapshot: envelope });
     expect(result?.snapshot).toEqual(project.snapshot);

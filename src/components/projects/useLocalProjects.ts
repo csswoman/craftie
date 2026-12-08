@@ -103,7 +103,7 @@ export function useLocalProjects(
   // Debounced autosave into the bound project. Skips writes that would not
   // change the stored snapshot so reopening a project never bumps its date.
   useEffect(() => {
-    if (loading || currentId === null) return;
+    if (loading || !hasWorkspace || currentId === null) return;
 
     const timer = window.setTimeout(() => {
       const project = projectsRef.current.find((entry) => entry.id === currentId);
@@ -126,7 +126,7 @@ export function useLocalProjects(
     }, AUTOSAVE_DELAY_MS);
 
     return () => window.clearTimeout(timer);
-  }, [getSnapshot, currentId, loading, upsertLocal]);
+  }, [getSnapshot, currentId, hasWorkspace, loading, upsertLocal]);
 
   const bind = useCallback((id: string | null) => {
     setCurrentId(id);

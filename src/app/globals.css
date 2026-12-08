@@ -19,6 +19,7 @@
   --color-attention-bg: #fbf1e4;
   --color-clay: #a84b28;
   --color-border: #d6cfc4;
+  --color-border-control: #756e64;
   --color-primary: #1e1c19;
   --color-primary-hover: #000000;
   --color-on-primary: oklch(1 0 0);
@@ -116,6 +117,7 @@
     --color-attention-bg: #3a2e1d;
     --color-clay: #e8875b;
     --color-border: #46433e;
+    --color-border-control: #7d776f;
     --color-primary: #f2eee7;
     --color-primary-hover: #ffffff;
     --color-on-primary: #181715;

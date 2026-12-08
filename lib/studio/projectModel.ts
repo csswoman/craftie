@@ -1,5 +1,6 @@
 import {
   deserializeWorkspace,
+  parseWorkspaceSnapshot,
   type WorkspaceSnapshot,
 } from './workspaceSnapshot';
 
@@ -85,7 +86,10 @@ export function validateProject(raw: unknown): LocalProject | null {
   const name = normalizeProjectName(raw.name);
   if (name.length === 0) return null;
 
-  const snapshot = deserializeWorkspace(raw.snapshot);
+  // IndexedDB stores the snapshot directly inside the versioned project.
+  const snapshot = isObject(raw.snapshot) && !('version' in raw.snapshot)
+    ? parseWorkspaceSnapshot(raw.snapshot)
+    : deserializeWorkspace(raw.snapshot);
   if (snapshot === null) return null;
 
   return {

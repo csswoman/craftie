@@ -3,6 +3,10 @@
  * The key is the Spanish source text; `translateText` returns the input when there is no entry.
  */
 export const enText: Record<string, string> = {
+  "Colores de marca": "Brand colors",
+  "Identidad visual principal: primario, secundario y acento.": "Main visual identity: primary, secondary, and accent.",
+  "Colores del sistema": "System colors",
+  "Superficie, fondo, texto y bordes que sostienen la interfaz.": "Background, surface, text, and borders that hold the interface together.",
   "El 1 se usa en UI; 2–6 en gráficos.": "Accent 1 is used in UI; 2–6 in charts.",
   "Pintar": "Paint",
   "Paleta actual como pigmento": "Current palette as pigment",
@@ -485,7 +489,7 @@ export const enText: Record<string, string> = {
   "No se pudieron extraer colores de la imagen.": "Colors couldn't be extracted from the image.",
   "Vista previa lista. Revisa la guía y usa Exportar para descargarla.": "Preview ready. Review the guide and use Export to download it.",
   "Elige un archivo de fuente.": "Choose a font file.",
-  "Escribe un color válido, por ejemplo #1F6F54.": "Enter a valid color, for example #1F6F54.",
+  "Escribe un color válido (HEX, oklch() o rgb()), por ejemplo #1F3B4D.": "Enter a valid color (HEX, oklch() or rgb()), for example #1F3B4D.",
   "Genera una paleta primero.": "Generate a palette first.",
   "No se pudo sustituir este color.": "This color couldn't be replaced.",
   "Escribe un nombre para el proyecto.": "Enter a name for the project.",

@@ -215,10 +215,13 @@ export function deserializeWorkspace(raw: unknown): WorkspaceSnapshot | null {
     }
   }
 
-  if (!isObject(parsed)) return null;
   // Forward-migration guard: only the current version is accepted.
-  if (parsed.version !== SNAPSHOT_VERSION) return null;
+  if (!isObject(parsed) || parsed.version !== SNAPSHOT_VERSION) return null;
+  return parseWorkspaceSnapshot(parsed);
+}
 
+/** Validate the snapshot fields inside an already versioned record. */
+export function parseWorkspaceSnapshot(parsed: Record<string, unknown>): WorkspaceSnapshot | null {
   if (!isOverridesByTheme(parsed.tokenOverridesByTheme)) return null;
   if (!isStringArray(parsed.clearedSemanticTokens)) return null;
   if (!isStringRecord(parsed.roleNames)) return null;

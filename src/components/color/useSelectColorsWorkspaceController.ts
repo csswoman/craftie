@@ -60,10 +60,10 @@ import { extractPaletteColorsFromImage } from '@/lib/browser/imageExtractor';
 import { getImageFingerprint } from '@/lib/browser/imageFingerprint';
 import { readSelectedFontPairId, writeSelectedFontPairId } from '@/lib/browser/selectedFontPair';
 import { requestStudioToolFocus } from '@/lib/browser/studioToolFocus';
-import { clearShareHash, readShareHash } from '@/lib/browser/shareUrl';
+import { clearShareHash } from '@/lib/browser/shareUrl';
 import { clearStyleParam, readStyleParam } from '@/lib/browser/styleParam';
 import { findStyleById } from '@lib/styles/presets';
-import { readWorkspaceSnapshot } from '@/lib/browser/workspaceStorage';
+import { clearWorkspaceSnapshot } from '@/lib/browser/workspaceStorage';
 import type { LocalProject } from '@lib/studio/projectModel';
 import { useT } from '@/context/I18nContext';
 
@@ -384,6 +384,7 @@ export function useSelectColorsWorkspaceController() {
   }
 
   const resetWorkspace = useCallback(() => {
+    clearWorkspaceSnapshot();
     if (imagePreviewUrlRef.current !== null) {
       URL.revokeObjectURL(imagePreviewUrlRef.current);
       imagePreviewUrlRef.current = null;
@@ -414,10 +415,11 @@ export function useSelectColorsWorkspaceController() {
     setTypeScaleOverrides({});
     setTypeRoleOverrides({});
     setTypeLevelOverrides({});
+    selectView('colors');
     setTypographySpacing({ headingLineHeight: 1.2, headingLetterSpacing: -0.02, bodyLineHeight: 1.5, bodyLetterSpacing: 0 });
     setLargerTypeScaleSteps(0);
     setSmallerTypeScaleSteps(0);
-  }, [clearRolePalette]);
+  }, [clearRolePalette, selectView]);
 
   const requestCraftieHome = useCallback(() => {
     const hasProgress = hasWorkspaceProgress({
@@ -649,8 +651,7 @@ export function useSelectColorsWorkspaceController() {
     setPaletteCatalog,
     setSelectedStyleId,
   });
-  // /?style=<id> (from the palette gallery) opens that curated style. It runs after
-  // the provider has hydrated any stored snapshot, so the requested style wins.
+  // /?style=<id> (from the palette gallery) opens that curated style directly.
   const handleSelectStyleRef = useRef(handleSelectStyle);
   useEffect(() => {
     handleSelectStyleRef.current = handleSelectStyle;
@@ -672,7 +673,7 @@ export function useSelectColorsWorkspaceController() {
     try {
       hex = normalizeHex(input);
     } catch {
-      return 'Escribe un color válido, por ejemplo #1F6F54.';
+      return 'Escribe un color válido (HEX, oklch() o rgb()), por ejemplo #1F3B4D.';
     }
     handleSelectCuratedHexes([hex]);
     return null;

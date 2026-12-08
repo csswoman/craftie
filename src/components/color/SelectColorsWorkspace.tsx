@@ -3,11 +3,10 @@
 import { useCallback, useState } from 'react';
 
 import { DESIGN_STYLES } from '@lib/styles/presets';
-import type { LocalProject } from '@lib/studio/projectModel';
 
 import { ConfirmResetWorkspaceDialog } from '@/components/layout/ConfirmResetWorkspaceDialog';
+import { ResumeDraftDialog } from '@/components/layout/ResumeDraftDialog';
 import { MyProjectsDrawer } from '@/components/projects/MyProjectsDrawer';
-import { useLocalProjects } from '@/components/projects/useLocalProjects';
 import { InspirationModal } from '@/components/color/InspirationModal';
 import { SelectColorsWorkspaceMain } from '@/components/color/SelectColorsWorkspaceMain';
 import { EmptyWorkspaceCard } from '@/components/color/EmptyWorkspaceCard';
@@ -18,6 +17,7 @@ import {
 } from '@/components/color/SelectColorsWorkspaceSidebar';
 import { StudioToolsMobileDock } from '@/components/color/StudioToolsMobileDock';
 import { useSelectColorsWorkspaceController } from '@/components/color/useSelectColorsWorkspaceController';
+import { useWorkspaceDraft } from '@/components/color/useWorkspaceDraft';
 import { workspaceExportProps } from '@/components/color/workspaceExportProps';
 import { StyleGallery } from '@/components/color-engine/StyleGallery';
 import { StudioCanvas } from '@/components/layout/StudioCanvas';
@@ -31,7 +31,7 @@ import { useTx } from '@/context/I18nContext';
 
 export function SelectColorsWorkspace() {
   return (
-    <RolePaletteProvider>
+    <RolePaletteProvider offerDraft>
       <CanvasViewProvider>
         <SelectColorsWorkspaceContent />
       </CanvasViewProvider>
@@ -43,16 +43,13 @@ function SelectColorsWorkspaceContent() {
   const tx = useTx();
   const workspace = useSelectColorsWorkspaceController();
   const hasInspirationSource = workspace.catalogSource !== 'none';
-  const projects = useLocalProjects(workspace.getShareSnapshot, hasInspirationSource);
-  const { handleOpenProject } = workspace;
-  const { setCurrent } = projects;
-  const openProject = useCallback(
-    (project: LocalProject) => {
-      handleOpenProject(project);
-      setCurrent(project.id);
-    },
-    [handleOpenProject, setCurrent],
+  const draft = useWorkspaceDraft(
+    hasInspirationSource,
+    workspace.getShareSnapshot,
+    workspace.confirmResetWorkspace,
+    workspace.handleOpenProject,
   );
+  const { projects, openProject } = draft;
   const [myProjectsOpen, setMyProjectsOpen] = useState(false);
   const { activeTab, setActiveTab } = useToolsTabState();
   const { selectView, activeView } = useCanvasView();
@@ -144,7 +141,7 @@ function SelectColorsWorkspaceContent() {
         showProject={hasInspirationSource}
         saveStatus={projects.saveStatus}
         steps={hasInspirationSource ? <WorkspaceStepTabs onSidebarTabChange={setActiveTab} /> : undefined}
-        onCraftieHome={workspace.requestCraftieHome}
+        onCraftieHome={draft.hasPendingDraft ? () => {} : workspace.requestCraftieHome}
         onOpenMyProjects={() => setMyProjectsOpen(true)}
         {...workspaceExportProps(workspace)}
       />
@@ -182,10 +179,10 @@ function SelectColorsWorkspaceContent() {
 
   if (!hasInspirationSource) {
     return (
-      <div className="flex h-dvh flex-col overflow-hidden bg-bg">
+      <div className="flex min-h-dvh flex-col bg-bg lg:h-dvh lg:min-h-0 lg:overflow-hidden">
         {sharedChrome}
 
-        <div className="flex min-h-0 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <div className="flex min-h-0 flex-1 overflow-y-auto p-4 sm:p-5 lg:px-8 lg:py-5">
           <EmptyWorkspaceCard
             fileName={workspace.imageFileName}
             hasPreview={workspace.imagePreviewUrl !== null}
@@ -198,6 +195,7 @@ function SelectColorsWorkspaceContent() {
             onLoadExample={workspace.handleLoadExample}
             recentProjects={projects.projects}
             onOpenProject={openProject}
+            draftPrompt={draft.hasPendingDraft ? <ResumeDraftDialog onResume={draft.resume} onStartOver={draft.startOver} /> : null}
           />
         </div>
 

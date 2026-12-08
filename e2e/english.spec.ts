@@ -35,7 +35,7 @@ test('the studio shows no Spanish text in English across the canvas views', asyn
   test.setTimeout(120_000);
   const leaks = new Set<string>();
   await page.goto('/');
-  await page.waitForLoadState('networkidle');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   for (const text of await collectSpanish(page)) leaks.add(`home: ${text}`);
   await openStudio(page);
   await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible();

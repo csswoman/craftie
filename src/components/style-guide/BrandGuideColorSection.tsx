@@ -29,14 +29,23 @@ export function BrandGuideColorSection({ palette }: { palette: RolePalette }) {
   return (
     <section id="guide-color" className="border-t px-6 py-12 sm:px-12" style={{ borderColor: palette.borde.hex }}>
       <GuideSectionHeading index="01" title={tx('Color')} />
-      <div className="mt-8 space-y-4">
+      <GroupHeading
+        title={tx('Colores de marca')}
+        description={tx('Identidad visual principal: primario, secundario y acento.')}
+        palette={palette}
+        className="mt-8"
+      />
+      <div className="mt-4 space-y-4">
         {BRAND_ROLES.map((role) => (
           <BrandColorCard key={role} role={role} palette={palette} />
         ))}
       </div>
-      <h3 className="mt-10 font-body text-chrome-label font-bold uppercase tracking-[0.12em]" style={{ color: palette['texto-secundario'].hex }}>
-        {tx('Sistema')}
-      </h3>
+      <GroupHeading
+        title={tx('Colores del sistema')}
+        description={tx('Superficie, fondo, texto y bordes que sostienen la interfaz.')}
+        palette={palette}
+        className="mt-10"
+      />
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {SYSTEM_ROLES.map((role) => {
           const slot = palette[role];
@@ -53,6 +62,19 @@ export function BrandGuideColorSection({ palette }: { palette: RolePalette }) {
         })}
       </div>
     </section>
+  );
+}
+
+function GroupHeading({ title, description, palette, className }: { title: string; description: string; palette: RolePalette; className?: string }) {
+  return (
+    <div className={className}>
+      <h3 className="font-body text-chrome-label font-bold uppercase tracking-[0.12em]" style={{ color: palette['texto-secundario'].hex }}>
+        {title}
+      </h3>
+      <p className="mt-1 text-chrome-caption" style={{ color: palette['texto-secundario'].hex }}>
+        {description}
+      </p>
+    </div>
   );
 }
 
