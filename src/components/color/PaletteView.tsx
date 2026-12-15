@@ -16,7 +16,7 @@ import { RoleSlotStrip } from './RoleSlotStrip';
 export type PaletteViewProps = {
   editable?: boolean;
   showAccents?: boolean;
-  onOpenRoleDetails: (hex: string) => void;
+  onOpenRoleDetails: (hex: string, role: PaletteRoleId) => void;
   onOpenAccentDetails: (hex: string, slotIndex: number) => void;
 };
 

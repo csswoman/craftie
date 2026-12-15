@@ -108,7 +108,7 @@ export function PaletteCanvas({
     lockedRolesByTheme,
   });
 
-  const details = useCanvasColorDetails({ rolePalette, columns, lockedSet, replaceRole, replaceSemanticToken });
+  const details = useCanvasColorDetails({ rolePalette, lockedSet, replaceRole, replaceSemanticToken });
   const canPickFromImage = imagePreviewUrl !== null && onImageSourceColorsChange !== undefined;
   const showImagePicker = imagePickerOpen && canPickFromImage;
   const isColorsStep = stepForView(activeView) === 'colors';

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { relativeLuminance } from './contrast';
 
 import {
   colorVisionFilterMatrix,
@@ -23,6 +24,7 @@ describe('extended color vision modes', () => {
     const gray = simulateColorVision('#E53935', 'achromatopsia');
     expect(gray.slice(1, 3)).toBe(gray.slice(3, 5));
     expect(gray.slice(3, 5)).toBe(gray.slice(5, 7));
+    expect(relativeLuminance(gray)).toBeCloseTo(relativeLuminance('#E53935'), 2);
   });
 
   it('simulates tritanopia without changing pure grays', () => {

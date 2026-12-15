@@ -6,6 +6,7 @@ import { AlertTriangle, ArrowRight } from 'lucide-react';
 import { buildContrastAdvice, type ContrastFix, type ContrastFixSide } from '@lib/color/contrastAdvice';
 import { CONTRAST_SAMPLE_TEXT } from '@lib/color/contrast';
 import { useT, useTx } from '@/context/I18nContext';
+import { ContrastColorChanges } from '@/components/color-engine/ContrastColorChanges';
 
 type ContrastFailureAdviceProps = {
   foregroundHex: string;
@@ -126,6 +127,7 @@ function FixRow({
           <ArrowRight size={11} aria-hidden="true" />
           {fix.hex.toUpperCase()} · {fix.ratio.toFixed(2)}:1
         </p>
+        <ContrastColorChanges from={currentHex} to={fix.hex} />
       </div>
       {canApply ? (
         <button

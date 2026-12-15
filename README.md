@@ -1,6 +1,6 @@
 # Craftie
 
-Craftie is a web studio for building brand systems from color, inspiration, and typography. It takes users from a curated style, an image, or a single HEX color to an editable palette, validates it for legibility, pairs it with type, and exports a reusable brand guide. Everything runs in the browser, in Spanish or English, with no account.
+Craftie is a web studio for building brand systems from color, inspiration, and typography. It takes users from a curated style, an image, or a single HEX color to an editable palette, validates it for legibility, pairs it with type, and exports a reusable brand guide. The studio is available in Spanish and English and requires no account.
 
 ## Screenshots
 
@@ -57,6 +57,9 @@ Craftie is a web studio for building brand systems from color, inspiration, and 
 
 - Browse a curated catalog of around 100 heading and body font pairings.
 - Recommend pairings based on the selected style's mood.
+- Request three Gemini suggestions from the curated catalog using the active palette, industry, and desired emotion.
+- Explore variable font axes from Google Fonts or a local upload with live specimens and see an estimated readability score for heading, body, and button text in the active theme.
+- Download a Lucide SVG sprite colored with the active palette.
 - Filter pairings by characteristics and inspect their metadata.
 - Preview applied typography on the current palette.
 - Pin the heading or body font independently while previewing other pairings.
@@ -95,7 +98,8 @@ Craftie is a web studio for building brand systems from color, inspiration, and 
 
 ## Persistence and current limitations
 
-- The application runs in the browser and does not require an account or backend. The only server route proxies the Google Fonts catalog.
+- The studio stores project data in the browser. Its server routes provide the Google Fonts catalog and optional Gemini pairing suggestions.
+- To enable pairing suggestions, set `GEMINI_API_KEY` and `GEMINI_FONT_PAIRING_MODEL` (for example, `gemini-3.5-flash-lite`) in the server environment. A suggestion request sends the active palette’s color values, industry, desired emotion, and interface language to Gemini.
 - Saved projects (palette, typography, and thumbnail) are stored in IndexedDB; the autosaved draft, language, and interface preferences in `localStorage`; custom fonts in `sessionStorage`.
 - Cross-device synchronization and accounts are not implemented. Clearing the site data removes everything.
 - Images and local fonts are processed locally; this application does not upload them to a server. The original image and local font files are not stored.

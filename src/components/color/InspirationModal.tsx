@@ -19,7 +19,7 @@ export function InspirationModal({ open, onClose, children }: InspirationModalPr
     open,
     dialogRef,
     onClose,
-    initialFocusSelector: '[data-style-card]',
+    initialFocusSelector: '[data-inspiration-mode]',
     lockScroll: true,
   });
 
@@ -47,7 +47,6 @@ export function InspirationModal({ open, onClose, children }: InspirationModalPr
               id="inspiration-modal-title"
               className="text-balance text-chrome-title"
             >{t('ui.InspirationModal.elegir-inspiracion')}</h2>
-            <p className="prose-measure mt-1 text-chrome-label leading-relaxed text-muted">{t('ui.InspirationModal.elige-un-estilo-para-cargar')}</p>
           </div>
           <button
             type="button"

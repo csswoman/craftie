@@ -6,11 +6,17 @@ import {
   buildSingleFamilyGoogleFontsUrl,
   getGoogleFontsLinkId,
 } from '@lib/typography/googleFonts';
+import { parseFontAxes, type FontAxis } from '@lib/typography/variableFonts';
 
 const SESSION_KEY = 'craftie:custom-fonts';
 const LOAD_TIMEOUT_MS = 8_000;
 
 const LOCAL_FONT_EXTENSIONS = new Set(['.woff2', '.woff', '.ttf', '.otf']);
+const readLocalAxes = new Map<string, () => Promise<FontAxis[]>>();
+
+export function getLocalFontAxes(family: string): Promise<FontAxis[]> | undefined {
+  return readLocalAxes.get(family.toLowerCase())?.();
+}
 
 export function readCustomFontsSession(): CustomFont[] {
   try {
@@ -138,6 +144,19 @@ export async function loadLocalFontFile(file: File, family: string): Promise<voi
     `No se pudo registrar la fuente “${trimmed}”.`,
   );
   document.fonts.add(face);
+  let axes: Promise<FontAxis[]> | undefined;
+  readLocalAxes.set(trimmed.toLowerCase(), () => {
+    axes ??= import('fontkit').then(({ create }) => {
+      // The browser entry accepts Uint8Array, although the package types name Buffer.
+      const bytes = new Uint8Array(buffer) as Parameters<typeof create>[0];
+      const font = create(bytes);
+      if (!('variationAxes' in font)) return [];
+      return parseFontAxes(Object.entries(font.variationAxes).map(([tag, axis]) => ({
+        tag, min: axis?.min, max: axis?.max, defaultValue: axis?.default,
+      })));
+    });
+    return axes;
+  });
 }
 
 /** Rehydrate Google custom fonts from session (local binaries do not survive reload). */

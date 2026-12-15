@@ -1,11 +1,11 @@
 import { toOklch } from './oklchMath';
 
 import {
-  adjustLightnessForContrast,
   contrastRatio,
   relativeLuminance,
 } from '../utils/colorMath';
 import { normalizeHex } from './normalizeHex';
+import { suggestSmartContrastColor } from './smartContrast';
 
 export { contrastRatio, relativeLuminance } from '../utils/colorMath';
 
@@ -161,8 +161,7 @@ function getTargetRatio(target: ContrastTarget): number {
 }
 
 /**
- * Suggests the closest OKLCH lightness adjustment to the foreground that meets the target.
- * Keeps hue and chroma intact; searches both directions and picks the smallest change.
+ * Suggests a perceptually close foreground that meets the target.
  */
 export function suggestAccessibleForeground(
   foregroundHex: string,
@@ -189,7 +188,8 @@ export function suggestAccessibleForeground(
   }
 
   const originalL = oklch.l ?? 0;
-  const hex = adjustLightnessForContrast(normalizedForeground, backgroundHex, targetRatio);
+  const hex = suggestSmartContrastColor(normalizedForeground, backgroundHex, targetRatio);
+  if (!hex) return null;
   const suggested = evaluateContrast(hex, backgroundHex);
 
   if (suggested.ratio < targetRatio) {

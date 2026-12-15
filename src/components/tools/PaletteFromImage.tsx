@@ -5,6 +5,8 @@ import { pickReadableTextColor } from '@lib/color/readableText';
 import type { ExtractedColor } from '@lib/color/imageExtractor';
 
 import { extractPaletteColorsFromImage } from '@/lib/browser/imageExtractor';
+import { fetchImageFile, ImageUrlError } from '@/lib/browser/fetchImageFile';
+import { ImageUrlForm } from '@/components/color-engine/ImageUrlForm';
 import { copyTextToClipboard } from '@/lib/browser/shareUrl';
 import { useT, useTx } from '@/context/I18nContext';
 
@@ -22,17 +24,19 @@ export function PaletteFromImage() {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
   }, [previewUrl]);
 
-  async function handleFile(file: File) {
+  async function handleImage(source: File | string) {
     setBusy(true);
     setError(null);
     setCopied(null);
     try {
+      const file = typeof source === 'string' ? await fetchImageFile(source) : source;
       const extracted = await extractPaletteColorsFromImage(file);
       setColors(extracted);
       setPreviewUrl(URL.createObjectURL(file));
     } catch (cause) {
-      setColors([]);
-      setError(cause instanceof Error ? cause.message : tx('No se pudo leer la imagen.'));
+      setError(cause instanceof ImageUrlError
+        ? t(cause.key)
+        : cause instanceof Error ? tx(cause.message) : t('moodBoard.readFailed'));
     } finally {
       setBusy(false);
     }
@@ -45,22 +49,26 @@ export function PaletteFromImage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <label htmlFor={inputId} className="block text-sm font-semibold text-ink">{t('ui.PaletteFromImage.elige-una-imagen-jpg-png')}</label>
-        <input
-          id={inputId}
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          disabled={busy}
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) void handleFile(file);
-          }}
-          className="mt-2 block min-h-11 w-full max-w-md cursor-pointer rounded-lg border border-border bg-bg p-2 text-sm text-ink file:mr-3 file:min-h-9 file:cursor-pointer file:rounded-md file:border-0 file:bg-primary file:px-3 file:text-sm file:font-semibold file:text-on-primary"
-        />
-        <p className="mt-2 text-sm text-muted">{t('ui.PaletteFromImage.la-imagen-se-procesa-en')}</p>
+      <div className="max-w-lg space-y-4">
+        <div>
+          <label htmlFor={inputId} className="block text-sm font-semibold text-ink">{t('ui.PaletteFromImage.elige-una-imagen-jpg-png')}</label>
+          <input
+            id={inputId}
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            disabled={busy}
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) void handleImage(file);
+              event.currentTarget.value = '';
+            }}
+            className="mt-2 block min-h-11 w-full max-w-md cursor-pointer rounded-lg border border-border bg-bg p-2 text-sm text-ink file:mr-3 file:min-h-9 file:cursor-pointer file:rounded-md file:border-0 file:bg-primary file:px-3 file:text-sm file:font-semibold file:text-on-primary"
+          />
+          <p className="mt-2 text-sm text-muted">{t('ui.PaletteFromImage.la-imagen-se-procesa-en')}</p>
+        </div>
+        <ImageUrlForm disabled={busy} onSubmit={(url) => void handleImage(url)} />
         {busy ? <p role="status" className="mt-2 text-sm text-muted">{t('ui.PaletteFromImage.extrayendo-colores')}</p> : null}
-        {error ? <p role="alert" className="mt-2 text-sm font-medium text-fail">{tx(error)}</p> : null}
+        {error ? <p role="alert" className="mt-2 text-sm font-medium text-fail">{error}</p> : null}
       </div>
 
       {colors.length > 0 ? (

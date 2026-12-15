@@ -1,4 +1,5 @@
-import { adjustLightnessForContrast, contrastRatio, hexToOklchChannels } from '../utils/colorMath';
+import { contrastRatio, hexToOklchChannels } from '../utils/colorMath';
+import { suggestSmartContrastColor } from './smartContrast';
 
 export const AA_REQUIRED_RATIO = 4.5;
 
@@ -29,7 +30,8 @@ function buildFix(
   fixed: string,
   required: number,
 ): ContrastFix | null {
-  const hex = adjustLightnessForContrast(moving, fixed, required);
+  const hex = suggestSmartContrastColor(moving, fixed, required);
+  if (!hex) return null;
   const ratio = contrastRatio(hex, fixed);
 
   if (ratio < required) {
@@ -38,20 +40,12 @@ function buildFix(
 
   const deltaL = (hexToOklchChannels(hex).l - hexToOklchChannels(moving).l) * 100;
 
-  if (Math.abs(deltaL) < 0.05) {
-    return null;
-  }
-
   return { side, hex, ratio, deltaL, direction: deltaL > 0 ? 'lighten' : 'darken' };
 }
 
-function formatPoints(deltaL: number): string {
-  return `${Math.abs(deltaL).toFixed(0)} puntos`;
-}
-
 /**
- * Explains a failing foreground/background pair and proposes the smallest lightness
- * change (hue and chroma preserved) on each side that reaches `required`.
+ * Explains a failing foreground/background pair and proposes a perceptually close
+ * change on each side that reaches `required`.
  * Returns no fixes when the pair already passes.
  */
 export function buildContrastAdvice(
@@ -83,20 +77,13 @@ export function buildContrastAdvice(
     );
   }
 
-  for (const fix of fixes) {
-    const target = fix.side === 'foreground' ? 'el texto' : 'el fondo';
-    tips.push(
-      `${fix.direction === 'darken' ? 'Oscurece' : 'Aclara'} ${target} unos ${formatPoints(fix.deltaL)} de luminosidad para llegar a ${fix.ratio.toFixed(1)}:1.`,
-    );
-  }
-
   if (fixes.length === 0) {
     tips.push(
-      'Ajustar solo la luminosidad no alcanza. Cambia ambos colores o usa blanco o negro para el texto.',
+      'Prueba otra combinación de texto y fondo para alcanzar el contraste requerido.',
     );
   }
 
-  tips.push('Para texto grande (18 px en negrita o 24 px) basta con 3:1.');
+  tips.push('Para texto grande (18.66 px en negrita o 24 px) basta con 3:1.');
 
   return { ratio, required, progress, fixes, tips };
 }

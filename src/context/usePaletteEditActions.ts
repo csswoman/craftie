@@ -71,12 +71,12 @@ export function usePaletteEditActions(core: PaletteCore, rolePalette: RolePalett
   );
 
   const replaceRoles = useCallback(
-    (hexByRole: Partial<Record<PaletteRoleId, string>>) => {
+    (hexByRole: Partial<Record<PaletteRoleId, string>>, secondAccent?: string) => {
       const entries = PALETTE_ROLE_ORDER.flatMap((role) => {
         const hex = hexByRole[role];
         return hex ? ([[role, hex]] as const) : [];
       });
-      if (entries.length === 0) return;
+      if (entries.length === 0 && !secondAccent) return;
 
       // Neutrals last again so opposite-theme counterparts re-nudge AA against
       // the final fondo / superficie / texto pair on the other theme.
@@ -90,6 +90,9 @@ export function usePaletteEditActions(core: PaletteCore, rolePalette: RolePalett
         const applyOpts = { activeTheme, extractedColors, paletteType };
         for (const [role, hex] of entries) {
           next = applySemanticTokenHex(next, tokenNameForPaletteRole(role), hex, applyOpts);
+        }
+        if (secondAccent) {
+          next = applySemanticTokenHex(next, 'data-2', secondAccent, applyOpts);
         }
         for (const [role, hex] of neutralRefresh) {
           next = applySemanticTokenHex(next, tokenNameForPaletteRole(role), hex, applyOpts);

@@ -5,7 +5,7 @@ import { Check, PawPrint, Star } from 'lucide-react';
 
 import type { LandingPreviewModel } from '@lib/color/sampleColorDetails';
 import {
-  HarnessIllustration,
+  PetBedIllustration,
   TreatsIllustration,
 } from '@/components/color/LandingProductIllustrations';
 import { useT } from '@/context/I18nContext';
@@ -22,7 +22,7 @@ export function LandingMiniUiPreview({ model }: LandingMiniUiPreviewProps) {
   return (
     <figure
       aria-labelledby={titleId}
-      className="flex w-full flex-1 flex-col overflow-hidden rounded-md p-4 shadow-md ring-1 ring-black/10 transition-colors duration-200 motion-reduce:transition-none dark:ring-white/15"
+      className="flex w-full flex-1 flex-col overflow-hidden rounded-xl p-4 shadow-md ring-1 ring-black/10 transition-colors duration-200 motion-reduce:transition-none sm:p-5 dark:ring-white/15"
       style={{ backgroundColor: colors.background, color: colors.title }}
     >
       <figcaption id={titleId} className="sr-only">
@@ -30,7 +30,7 @@ export function LandingMiniUiPreview({ model }: LandingMiniUiPreviewProps) {
       </figcaption>
 
       {/* Simple navbar */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 border-b pb-3" style={{ borderColor: `${colors.title}25` }}>
         <div className="flex items-center gap-2">
           <span
             aria-hidden="true"
@@ -51,9 +51,9 @@ export function LandingMiniUiPreview({ model }: LandingMiniUiPreviewProps) {
       </div>
 
       {/* Hero: Title + CTA grouped on left, Craftie mascot on right */}
-      <div className="mt-2.5 grid grid-cols-[1fr_auto] items-center gap-3">
-        <div className="flex flex-col items-start gap-2">
-          <p className="font-display text-[1.75rem] font-semibold leading-[1.08] tracking-[-0.015em]">
+      <div className="relative mt-3 grid min-h-36 grid-cols-[minmax(0,1fr)_minmax(7rem,40%)] items-center gap-1 sm:min-h-44">
+        <div className="relative z-10 flex flex-col items-start gap-3 py-2">
+          <p className="max-w-[12ch] font-display text-[clamp(1.65rem,3vw,2.4rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
             {t('start.previewCardTitle')}
           </p>
           <span
@@ -66,19 +66,22 @@ export function LandingMiniUiPreview({ model }: LandingMiniUiPreviewProps) {
           </span>
         </div>
 
-        {/* eslint-disable-next-line @next/next/no-img-element -- Static public SVG mascot illustration. */}
-        <img
-          src="/craftie-img.svg"
-          alt=""
-          width={400}
-          height={400}
-          className="mascot-in h-auto w-20 shrink-0 select-none sm:w-24"
-          draggable={false}
-        />
+        <div className="relative flex h-full min-h-36 items-end justify-center sm:min-h-44" aria-hidden="true">
+          <span className="absolute inset-x-1 bottom-2 top-3 rounded-t-full rounded-b-[40%] opacity-60" style={{ backgroundColor: colors.secondaryCard }} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- Static public SVG mascot illustration. */}
+          <img
+            src="/craftie-img.svg"
+            alt=""
+            width={400}
+            height={400}
+            className="mascot-in relative z-10 h-auto w-full max-w-48 select-none object-contain"
+            draggable={false}
+          />
+        </div>
       </div>
 
       {/* Two product cards with upper illustrated half */}
-      <div className="mt-2.5 grid grid-cols-2 gap-3" aria-hidden="true">
+      <div className="mt-3 grid grid-cols-2 gap-3" aria-hidden="true">
         <div
           className="flex flex-col justify-between gap-2 rounded-md p-3 transition-colors duration-200 motion-reduce:transition-none"
           style={{ backgroundColor: colors.featuredCard, color: colors.featuredText }}
@@ -90,9 +93,9 @@ export function LandingMiniUiPreview({ model }: LandingMiniUiPreviewProps) {
             >
               {t('start.previewBadge')}
             </span>
-            <HarnessIllustration
-              strapColor={colors.background}
-              trimColor={colors.badge}
+            <PetBedIllustration
+              cushionColor={colors.background}
+              bedColor={colors.badge}
               inkColor={colors.featuredText}
             />
           </div>

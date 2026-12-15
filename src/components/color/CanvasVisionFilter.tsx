@@ -10,14 +10,14 @@ export function colorVisionStyle(mode: ColorVisionMode): CSSProperties | undefin
   return mode === 'none' ? undefined : { filter: `url(#${FILTER_ID})` };
 }
 
-/** Hidden SVG that defines the sRGB color matrix used by {@link colorVisionStyle}. */
+/** Grayscale uses linear-light luminance, matching the WCAG contrast calculation. */
 export function CanvasVisionFilterDefs({ mode }: { mode: ColorVisionMode }) {
   const matrix = colorVisionFilterMatrix(mode);
   if (!matrix) return null;
 
   return (
     <svg aria-hidden="true" focusable="false" width="0" height="0" className="pointer-events-none absolute">
-      <filter id={FILTER_ID} colorInterpolationFilters="sRGB">
+      <filter id={FILTER_ID} colorInterpolationFilters={mode === 'achromatopsia' ? 'linearRGB' : 'sRGB'}>
         <feColorMatrix type="matrix" values={matrix} />
       </filter>
     </svg>

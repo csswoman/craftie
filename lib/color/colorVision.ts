@@ -14,6 +14,7 @@ export const COLOR_VISION_MODES: readonly ColorVisionMode[] = [
 ];
 
 const toRgb = converter('rgb');
+const toLinearRgb = converter('lrgb');
 const toOklab = converter('oklab');
 
 const MATRICES: Record<ColorVisionDeficiency, readonly [number, number, number][]> = {
@@ -41,7 +42,7 @@ const MATRICES: Record<ColorVisionDeficiency, readonly [number, number, number][
   ],
 };
 
-/** Row-major 5x4 matrix string for an SVG `feColorMatrix` (sRGB, alpha untouched). */
+/** Row-major 5x4 matrix string for an SVG `feColorMatrix` (alpha untouched). */
 export function colorVisionFilterMatrix(mode: ColorVisionMode): string | null {
   if (mode === 'none') {
     return null;
@@ -51,7 +52,7 @@ export function colorVisionFilterMatrix(mode: ColorVisionMode): string | null {
 }
 
 export function simulateColorVision(hex: string, deficiency: ColorVisionDeficiency): string {
-  const rgb = toRgb(hex);
+  const rgb = deficiency === 'achromatopsia' ? toLinearRgb(hex) : toRgb(hex);
 
   if (!rgb) {
     return hex;
@@ -63,7 +64,7 @@ export function simulateColorVision(hex: string, deficiency: ColorVisionDeficien
     Math.min(1, Math.max(0, row.reduce((sum, coefficient, index) => sum + coefficient * channels[index]!, 0))),
   );
 
-  return formatHex({ mode: 'rgb', r: transformed[0]!, g: transformed[1]!, b: transformed[2]! }) ?? hex;
+  return formatHex({ mode: rgb.mode, r: transformed[0]!, g: transformed[1]!, b: transformed[2]! }) ?? hex;
 }
 
 function oklabDistance(leftHex: string, rightHex: string): number {

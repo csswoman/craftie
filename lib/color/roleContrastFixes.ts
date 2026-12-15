@@ -6,6 +6,7 @@ import {
   previewPairRole,
 } from './rolePaletteContrast';
 import { PALETTE_ROLE_ORDER, type PaletteRoleId, type RolePalette } from './roleTypes';
+import { deltaEOK, nearbyColorProfiles } from './smartContrast';
 
 export type RoleContrastFix = {
   role: PaletteRoleId;
@@ -59,6 +60,14 @@ export function suggestRoleLightnessFix(
   palette: RolePalette,
   role: PaletteRoleId,
 ): string | null {
+  return findRoleFix(palette, role, false);
+}
+
+export function suggestSmartRoleContrastFix(palette: RolePalette, role: PaletteRoleId): string | null {
+  return findRoleFix(palette, role, true);
+}
+
+function findRoleFix(palette: RolePalette, role: PaletteRoleId, smart: boolean): string | null {
   const original = palette[role].hex;
   const { l, c, h } = hexToOklchChannels(original);
   const otherFailures = getFailingContrastRoles(palette);
@@ -74,24 +83,34 @@ export function suggestRoleLightnessFix(
     return true;
   };
 
-  for (let delta = LIGHTNESS_STEP; delta <= 1; delta += LIGHTNESS_STEP) {
+  let best: string | null = null;
+  let bestDistance = Infinity;
+  const profiles = [{ c, h }, ...(smart ? nearbyColorProfiles(original) : [])];
+  for (let delta = 0; delta <= 1 && delta <= bestDistance + LIGHTNESS_STEP; delta += LIGHTNESS_STEP) {
     for (const candidateL of [l - delta, l + delta]) {
       if (candidateL < 0 || candidateL > 1) continue;
-      const hex = oklchChannelsToHex(candidateL, c, h);
-      if (hex !== original && isAcceptable(hex)) return hex;
+      for (const profile of profiles) {
+        const hex = oklchChannelsToHex(candidateL, profile.c, profile.h);
+        if (hex === original) continue;
+        const distance = deltaEOK(original, hex);
+        if (distance >= bestDistance || !isAcceptable(hex)) continue;
+        if (!smart) return hex;
+        best = hex;
+        bestDistance = distance;
+      }
     }
   }
 
-  return null;
+  return best;
 }
 
-/** One lightness fix per failing role, in palette role order. */
+/** One perceptually close fix per failing role, in palette role order. */
 export function suggestRoleContrastFixes(palette: RolePalette): RoleContrastFix[] {
   const failing = getFailingContrastRoles(palette);
 
   return PALETTE_ROLE_ORDER.flatMap((role) => {
     if (!failing.has(role)) return [];
-    const toHex = suggestRoleLightnessFix(palette, role);
+    const toHex = suggestSmartRoleContrastFix(palette, role);
     if (!toHex) return [];
     return [{ role, roleName: palette[role].name, fromHex: palette[role].hex, toHex }];
   });

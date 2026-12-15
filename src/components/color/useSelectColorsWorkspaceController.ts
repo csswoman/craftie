@@ -23,6 +23,7 @@ import {
 import type { StudioFlowStepId } from '@lib/studio/studioFlow';
 import { hasWorkspaceProgress } from '@lib/studio/workspaceProgress';
 import { buildExampleWorkspaceSnapshot } from '@lib/studio/exampleWorkspace';
+import { buildIndustryTemplateSnapshot, type IndustryTemplate } from '@lib/studio/industryTemplates';
 import {
   appliedToLoadablePair,
   applyPairToTypography,
@@ -383,8 +384,7 @@ export function useSelectColorsWorkspaceController() {
     setStatusMessage(null);
   }
 
-  const resetWorkspace = useCallback(() => {
-    clearWorkspaceSnapshot();
+  const clearImageSource = useCallback(() => {
     if (imagePreviewUrlRef.current !== null) {
       URL.revokeObjectURL(imagePreviewUrlRef.current);
       imagePreviewUrlRef.current = null;
@@ -399,7 +399,11 @@ export function useSelectColorsWorkspaceController() {
     setPaletteTypeOverride(null);
     setIsImageExtracting(false);
     setIsImageRegenerating(false);
+  }, []);
 
+  const resetWorkspace = useCallback(() => {
+    clearWorkspaceSnapshot();
+    clearImageSource();
     setCatalogSource('none');
     setSelectedStyleId(null);
     setPaletteCatalog([]);
@@ -419,7 +423,7 @@ export function useSelectColorsWorkspaceController() {
     setTypographySpacing({ headingLineHeight: 1.2, headingLetterSpacing: -0.02, bodyLineHeight: 1.5, bodyLetterSpacing: 0 });
     setLargerTypeScaleSteps(0);
     setSmallerTypeScaleSteps(0);
-  }, [clearRolePalette, selectView]);
+  }, [clearImageSource, clearRolePalette, selectView]);
 
   const requestCraftieHome = useCallback(() => {
     const hasProgress = hasWorkspaceProgress({
@@ -679,6 +683,24 @@ export function useSelectColorsWorkspaceController() {
     return null;
   }
 
+  function handleApplyMoodBoard(colors: string[]) {
+    clearImageSource();
+    handleSelectCuratedHexes(colors);
+    selectView('colors');
+    setInspirationModalOpen(false);
+  }
+
+  function handleSelectTemplate(template: IndustryTemplate) {
+    clearImageSource();
+    setPaletteCatalog([]);
+    setSelectedStyleId(null);
+    setGeneratedPalette(null);
+    setError(null);
+    applySnapshot(buildIndustryTemplateSnapshot(template));
+    setCatalogSource('curated');
+    setInspirationModalOpen(false);
+  }
+
   const { handleAddColorByHex, handleRenameColor, handleReplacePreviewColor } =
     useWorkspacePaletteActions({
       assignFromHexes,
@@ -766,7 +788,12 @@ export function useSelectColorsWorkspaceController() {
     handleImageRegenerateStart,
     handleRenameColor,
     handleReplacePreviewColor,
-    handleSelectStyle,
+    handleSelectStyle: (style: Parameters<typeof handleSelectStyle>[0]) => {
+      clearImageSource();
+      handleSelectStyle(style);
+    },
+    handleApplyMoodBoard,
+    handleSelectTemplate,
     inspirationModalOpen,
     isGenerating,
     isImageExtracting,

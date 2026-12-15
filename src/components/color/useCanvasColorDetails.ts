@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import type { PaletteRoleId, RolePalette } from '@lib/color/rolePalette';
 import type { SemanticTokenName } from '@lib/color/semanticTokens';
@@ -8,18 +8,14 @@ import type { SemanticTokenName } from '@lib/color/semanticTokens';
 import { useTx } from '@/context/I18nContext';
 import { replacePaletteColorFromDrawer } from './replacePaletteColorFromDrawer';
 
-type DrawerReplaceInput = Parameters<typeof replacePaletteColorFromDrawer>[0];
-
 /** Which canvas color the details drawer shows, and how a replacement from it lands. */
 export function useCanvasColorDetails({
   rolePalette,
-  columns,
   lockedSet,
   replaceRole,
   replaceSemanticToken,
 }: {
   rolePalette: RolePalette | null;
-  columns: DrawerReplaceInput['columns'];
   lockedSet: Set<PaletteRoleId>;
   replaceRole: (role: PaletteRoleId, hex: string) => void;
   replaceSemanticToken: (tokenName: SemanticTokenName, hex: string) => void;
@@ -28,20 +24,25 @@ export function useCanvasColorDetails({
   const [selectedColorHex, setSelectedColorHex] = useState<string | null>(null);
   const [selectedAccentSlot, setSelectedAccentSlot] = useState<number | null>(null);
 
-  function openRoleDetails(hex: string) {
+  const [selectedRole, setSelectedRole] = useState<PaletteRoleId | null>(null);
+
+  function openRoleDetails(hex: string, role: PaletteRoleId) {
+    setSelectedRole(role);
     setSelectedAccentSlot(null);
     setSelectedColorHex(hex);
   }
 
   function openAccentDetails(hex: string, slotIndex: number) {
+    setSelectedRole(slotIndex === 0 ? 'acento' : null);
     setSelectedAccentSlot(slotIndex);
     setSelectedColorHex(hex);
   }
 
-  function closeDetails() {
+  const closeDetails = useCallback(() => {
+    setSelectedRole(null);
     setSelectedColorHex(null);
     setSelectedAccentSlot(null);
-  }
+  }, []);
 
   function replaceFromDrawer(newHex: string): string | null {
     if (!rolePalette) {
@@ -52,7 +53,7 @@ export function useCanvasColorDetails({
       newHex,
       selectedColorHex,
       selectedAccentSlot,
-      columns,
+      selectedRole,
       lockedSet,
       replaceRole,
       replaceSemanticToken,

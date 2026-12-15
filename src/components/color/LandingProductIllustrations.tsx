@@ -1,89 +1,21 @@
-type HarnessIllustrationProps = {
-  strapColor: string;
-  trimColor: string;
+type PetBedIllustrationProps = {
+  cushionColor: string;
+  bedColor: string;
   inkColor: string;
 };
 
-export function HarnessIllustration({
-  strapColor,
-  trimColor,
-  inkColor,
-}: HarnessIllustrationProps) {
+export function PetBedIllustration({ cushionColor, bedColor, inkColor }: PetBedIllustrationProps) {
   return (
-    <svg
-      viewBox="0 0 96 68"
-      aria-hidden="true"
-      className="h-14 w-auto"
-      fill="none"
-    >
-      {/* Back girth strap */}
-      <path
-        d="M28 42C28 54 68 54 68 42"
-        stroke={inkColor}
-        strokeWidth="7"
-        strokeLinecap="round"
-      />
-      <path
-        d="M28 42C28 54 68 54 68 42"
-        stroke={strapColor}
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-      {/* Neck collar loop */}
-      <ellipse
-        cx="48"
-        cy="22"
-        rx="20"
-        ry="10"
-        stroke={inkColor}
-        strokeWidth="7"
-      />
-      <ellipse
-        cx="48"
-        cy="22"
-        rx="20"
-        ry="10"
-        stroke={trimColor}
-        strokeWidth="4"
-      />
-      {/* Center chest pad */}
-      <rect
-        x="40"
-        y="24"
-        width="16"
-        height="25"
-        rx="7"
-        fill={strapColor}
-        stroke={inkColor}
-        strokeWidth="2.2"
-      />
-      {/* Side harness connectors */}
-      <path
-        d="M31 28L34 45M65 28L62 45"
-        stroke={inkColor}
-        strokeWidth="4.5"
-        strokeLinecap="round"
-      />
-      {/* Top D-ring hardware */}
-      <circle
-        cx="48"
-        cy="12"
-        r="4.5"
-        fill={trimColor}
-        stroke={inkColor}
-        strokeWidth="2.2"
-      />
-      {/* Buckle clasp */}
-      <rect
-        x="43"
-        y="33"
-        width="10"
-        height="6"
-        rx="2"
-        fill={trimColor}
-        stroke={inkColor}
-        strokeWidth="1.8"
-      />
+    <svg viewBox="0 0 120 80" aria-hidden="true" className="h-16 w-auto" fill="none">
+      <path d="M20 47c0-13 17-23 40-23s40 10 40 23v10c0 9-18 15-40 15S20 66 20 57V47Z" fill={bedColor} stroke={inkColor} strokeWidth="2.8" />
+      <ellipse cx="60" cy="47" rx="40" ry="23" fill={bedColor} stroke={inkColor} strokeWidth="2.8" />
+      <ellipse cx="60" cy="48" rx="29" ry="14" fill={cushionColor} stroke={inkColor} strokeWidth="2.4" />
+      <path d="M49 48c0-3 3-5 6-3 2 1 3 1 5 0 3-2 6 0 6 3 0 3-3 5-8 5s-9-2-9-5Z" fill={bedColor} />
+      <circle cx="49" cy="42" r="2.2" fill={bedColor} />
+      <circle cx="56" cy="39" r="2.2" fill={bedColor} />
+      <circle cx="63" cy="39" r="2.2" fill={bedColor} />
+      <circle cx="70" cy="42" r="2.2" fill={bedColor} />
+      <path d="M29 62c8 4 19 6 31 6s23-2 31-6" stroke={inkColor} strokeWidth="2" strokeLinecap="round" opacity=".35" />
     </svg>
   );
 }
@@ -94,50 +26,16 @@ type TreatsIllustrationProps = {
   inkColor: string;
 };
 
-function BoneCookie({
-  x,
-  y,
-  rotate,
-  fill,
-  stroke,
-}: {
-  x: number;
-  y: number;
-  rotate: number;
-  fill: string;
-  stroke: string;
-}) {
+export function TreatsIllustration({ cookieColor, accentCookieColor, inkColor }: TreatsIllustrationProps) {
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rotate})`}>
-      <path
-        d="M-16 -4C-19 -7 -23 -6 -24 -2C-25 1 -22 3 -20 4C-22 6 -23 9 -20 11C-17 13 -14 11 -13 8H13C14 11 17 13 20 11C23 9 22 6 20 4C22 3 25 1 24 -2C23 -6 19 -7 16 -4C15 -1 14 0 13 0H-13C-14 0 -15 -1 -16 -4Z"
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <circle cx="-6" cy="4" r="1.2" fill={stroke} opacity="0.55" />
-      <circle cx="4" cy="3.5" r="1.2" fill={stroke} opacity="0.55" />
-      <circle cx="0" cy="5.5" r="1" fill={stroke} opacity="0.45" />
-    </g>
-  );
-}
-
-export function TreatsIllustration({
-  cookieColor,
-  accentCookieColor,
-  inkColor,
-}: TreatsIllustrationProps) {
-  return (
-    <svg
-      viewBox="0 0 96 68"
-      aria-hidden="true"
-      className="h-14 w-auto"
-      fill="none"
-    >
-      <BoneCookie x={58} y={24} rotate={18} fill={accentCookieColor} stroke={inkColor} />
-      <BoneCookie x={37} y={32} rotate={-14} fill={cookieColor} stroke={inkColor} />
-      <BoneCookie x={54} y={46} rotate={6} fill={cookieColor} stroke={inkColor} />
+    <svg viewBox="0 0 120 80" aria-hidden="true" className="h-16 w-auto" fill="none">
+      {/* A treat pouch and a biscuit suggest baked snacks instead of loose bones. */}
+      <path d="M36 17h39l-2 9 5 35c.3 3-2 5-5 5H38c-3 0-5-2-5-5l5-35-2-9Z" fill={accentCookieColor} stroke={inkColor} strokeWidth="2.8" strokeLinejoin="round" />
+      <path d="M37 23h37M43 18v-4h25v4" stroke={inkColor} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="55.5" cy="45" r="13" fill={cookieColor} stroke={inkColor} strokeWidth="2.2" />
+      <path d="M55.5 43c-3-4-7 0-5 3 1 2 3 2 5 4 2-2 4-2 5-4 2-3-2-7-5-3Z" fill={inkColor} />
+      <path d="M76 56c-1-3 2-5 4-3l2 2 8-3 1-3c1-3 5-2 5 1 3 1 3 5 0 6l-3 1-7 3-1 3c-1 3-5 2-5-1-3 0-4-4-1-6Z" fill={cookieColor} stroke={inkColor} strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="M31 68h67" stroke={inkColor} strokeWidth="2" strokeLinecap="round" opacity=".25" />
     </svg>
   );
 }

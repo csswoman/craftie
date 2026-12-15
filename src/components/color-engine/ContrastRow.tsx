@@ -69,6 +69,7 @@ export function ContrastRow({
     <ContrastSuggestionPanel
       showSuggestion={showSuggestion}
       suggestion={suggestion}
+      foregroundHex={result.foreground.hex}
       backgroundHex={result.background.hex}
       copied={copied}
       canApply={Boolean(onApplyForeground)}

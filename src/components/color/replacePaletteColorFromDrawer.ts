@@ -1,13 +1,13 @@
 import { accentFamilyPrimaryToken } from '@lib/color/accentFamily';
 import { normalizeHex } from '@lib/color/normalizeHex';
-import { isPaletteRoleId, type PaletteRoleId } from '@lib/color/rolePalette';
+import type { PaletteRoleId } from '@lib/color/rolePalette';
 import type { SemanticTokenName } from '@lib/color/semanticTokens';
 
 export function replacePaletteColorFromDrawer({
   newHex,
   selectedColorHex,
   selectedAccentSlot,
-  columns,
+  selectedRole,
   lockedSet,
   replaceRole,
   replaceSemanticToken,
@@ -16,7 +16,7 @@ export function replacePaletteColorFromDrawer({
   newHex: string;
   selectedColorHex: string | null;
   selectedAccentSlot: number | null;
-  columns: Array<{ id: string; hex: string }>;
+  selectedRole: PaletteRoleId | null;
   lockedSet: Set<PaletteRoleId>;
   replaceRole: (role: PaletteRoleId, hex: string) => void;
   replaceSemanticToken: (token: SemanticTokenName, hex: string) => void;
@@ -38,29 +38,21 @@ export function replacePaletteColorFromDrawer({
     return null;
   }
 
+  if (selectedRole && lockedSet.has(selectedRole)) {
+    return 'Desbloquea el color para sustituirlo.';
+  }
+
   if (selectedAccentSlot !== null) {
     replaceSemanticToken(accentFamilyPrimaryToken(selectedAccentSlot), normalized);
     setSelectedColorHex(normalized);
     return null;
   }
 
-  const role = columns.find((column) => {
-    try {
-      return normalizeHex(column.hex) === normalizeHex(selectedColorHex);
-    } catch {
-      return false;
-    }
-  })?.id;
-
-  if (!role || !isPaletteRoleId(role)) {
+  if (!selectedRole) {
     return 'No se puede sustituir este color.';
   }
 
-  if (lockedSet.has(role)) {
-    return 'Desbloquea el color para sustituirlo.';
-  }
-
-  replaceRole(role, normalized);
+  replaceRole(selectedRole, normalized);
   setSelectedColorHex(normalized);
   return null;
 }

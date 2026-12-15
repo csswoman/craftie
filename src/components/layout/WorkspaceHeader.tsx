@@ -1,6 +1,6 @@
 'use client';
 
-import { BookOpen, FolderOpen } from 'lucide-react';
+import { BookOpen, FolderOpen, Images } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
@@ -23,6 +23,7 @@ export type WorkspaceHeaderProps = {
   steps?: ReactNode;
   onCraftieHome: () => void;
   onOpenMyProjects: () => void;
+  onOpenMoodBoard?: () => void;
   onExportCss: () => void;
   onCopyCss: () => void;
   onExportTokensJson: () => void;
@@ -44,6 +45,7 @@ export function WorkspaceHeader({
   steps,
   onCraftieHome,
   onOpenMyProjects,
+  onOpenMoodBoard,
   onExportCss,
   onCopyCss,
   onExportTokensJson,
@@ -97,6 +99,12 @@ export function WorkspaceHeader({
         {steps ? <div className="hidden min-w-0 flex-1 justify-center self-stretch md:flex">{steps}</div> : null}
 
         <div className="flex min-w-0 items-center justify-end gap-2">
+          {onOpenMoodBoard && (
+            <button type="button" onClick={onOpenMoodBoard} aria-label={t('moodBoard.title')} title={t('moodBoard.title')}
+              className="flex size-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-surface-raised hover:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25">
+              <Images aria-hidden="true" className="size-5" />
+            </button>
+          )}
           <nav aria-label={t('header.actionsAria')} className="hidden min-w-0 items-center justify-end gap-1 sm:flex">
             <LanguageToggle />
             {!showProject ? (

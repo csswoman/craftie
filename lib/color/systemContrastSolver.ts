@@ -1,8 +1,9 @@
-import { contrastRatio, hexToOklchChannels, oklchChannelsToHex } from '../utils/colorMath';
+import { contrastRatio, mixColors } from '../utils/colorMath';
+import { deltaEOK } from './smartContrast';
 import { getRawPreviewPaintPairs } from './previewTokens';
 import {
   getFailingContrastRoles,
-  suggestRoleLightnessFix,
+  suggestSmartRoleContrastFix,
   type RoleContrastFix,
 } from './roleContrastFixes';
 import { previewPairRole } from './rolePaletteContrast';
@@ -14,14 +15,14 @@ import { PALETTE_ROLE_ORDER, type PaletteRoleId, type RolePalette } from './role
  * reuse the primary, links reuse the accent). This solver treats the palette
  * as one problem:
  *
- * 1. Greedy: while unlocked roles fail AA, apply the single-role lightness fix
+ * 1. Greedy: while unlocked roles fail AA, apply the single-role color fix
  *    with the smallest perceptual change (ΔE in OKLab), then re-evaluate, so a
  *    fix that was blocked earlier can become possible.
- * 2. Relaxation: move every changed role back toward its original lightness
+ * 2. Relaxation: move every changed role back toward its original color
  *    (bisection) as far as the whole system keeps passing, so each change
  *    ends up as small as the final palette allows.
  *
- * Hue and chroma are preserved (gamut-clamped) and locked roles never move.
+ * Locked roles never move.
  */
 
 export type SystemContrastChange = RoleContrastFix & {
@@ -33,7 +34,7 @@ export type SystemContrastSolution = {
   palette: RolePalette;
   /** Final change per role, in palette role order. Empty when nothing could improve. */
   changes: SystemContrastChange[];
-  /** Roles that still fail AA after solving (locked or with no lightness fix). */
+  /** Roles that still fail AA after solving. */
   unresolved: PaletteRoleId[];
   totalDeltaE: number;
 };
@@ -47,18 +48,7 @@ export type SolveSystemContrastOptions = {
 const AA_TARGET = 4.5;
 const RELAX_ITERATIONS = 12;
 
-function toOklab(hex: string): [number, number, number] {
-  const { l, c, h } = hexToOklchChannels(hex);
-  const radians = (h * Math.PI) / 180;
-  return [l, c * Math.cos(radians), c * Math.sin(radians)];
-}
-
-/** Euclidean distance in OKLab (ΔEOK). 0.02 is roughly a just-noticeable difference. */
-export function deltaEOK(hexA: string, hexB: string): number {
-  const [l1, a1, b1] = toOklab(hexA);
-  const [l2, a2, b2] = toOklab(hexB);
-  return Math.hypot(l1 - l2, a1 - a2, b1 - b2);
-}
+export { deltaEOK } from './smartContrast';
 
 function withRoleHex(palette: RolePalette, role: PaletteRoleId, hex: string): RolePalette {
   return { ...palette, [role]: { ...palette[role], hex } };
@@ -89,7 +79,7 @@ function greedyPass(
     let best: { role: PaletteRoleId; hex: string; cost: number } | null = null;
 
     for (const role of failing) {
-      const hex = suggestRoleLightnessFix(current, role);
+      const hex = suggestSmartRoleContrastFix(current, role);
       if (!hex) continue;
       const cost = deltaEOK(current[role].hex, hex);
       if (!best || cost < best.cost) best = { role, hex, cost };
@@ -110,22 +100,20 @@ function relaxRole(
 ): RolePalette {
   const allowedFailures = getFailingContrastRoles(solved);
   const roleWasFixed = !allowedFailures.has(role);
-  const original = hexToOklchChannels(originalHex);
-  const target = hexToOklchChannels(solved[role].hex);
+  const target = solved[role].hex;
 
   const acceptable = (candidate: RolePalette): boolean =>
     isSubset(getFailingContrastRoles(candidate), allowedFailures) &&
     (!roleWasFixed || rawPairsPass(candidate, role));
 
-  // t = 0 is the original lightness, t = 1 the solved one (known acceptable).
+  // t = 0 is the original color, t = 1 the solved one.
   let low = 0;
   let high = 1;
   let bestHex = solved[role].hex;
 
   for (let i = 0; i < RELAX_ITERATIONS; i += 1) {
     const mid = (low + high) / 2;
-    const l = original.l + (target.l - original.l) * mid;
-    const hex = oklchChannelsToHex(l, original.c, original.h);
+    const hex = mixColors(originalHex, target, mid);
     if (acceptable(withRoleHex(solved, role, hex))) {
       high = mid;
       bestHex = hex;

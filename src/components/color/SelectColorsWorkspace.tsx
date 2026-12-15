@@ -2,12 +2,11 @@
 
 import { useCallback, useState } from 'react';
 
-import { DESIGN_STYLES } from '@lib/styles/presets';
-
 import { ConfirmResetWorkspaceDialog } from '@/components/layout/ConfirmResetWorkspaceDialog';
 import { ResumeDraftDialog } from '@/components/layout/ResumeDraftDialog';
 import { MyProjectsDrawer } from '@/components/projects/MyProjectsDrawer';
-import { InspirationModal } from '@/components/color/InspirationModal';
+import { WorkspaceInspiration, type InspirationMode } from '@/components/color/WorkspaceInspiration';
+import { useMoodBoard } from '@/components/color/useMoodBoard';
 import { SelectColorsWorkspaceMain } from '@/components/color/SelectColorsWorkspaceMain';
 import { EmptyWorkspaceCard } from '@/components/color/EmptyWorkspaceCard';
 import {
@@ -19,7 +18,6 @@ import { StudioToolsMobileDock } from '@/components/color/StudioToolsMobileDock'
 import { useSelectColorsWorkspaceController } from '@/components/color/useSelectColorsWorkspaceController';
 import { useWorkspaceDraft } from '@/components/color/useWorkspaceDraft';
 import { workspaceExportProps } from '@/components/color/workspaceExportProps';
-import { StyleGallery } from '@/components/color-engine/StyleGallery';
 import { StudioCanvas } from '@/components/layout/StudioCanvas';
 import { WorkspaceHeader } from '@/components/layout/WorkspaceHeader';
 import { WorkspaceStepTabs, stepForView } from '@/components/layout/WorkspaceStepTabs';
@@ -42,6 +40,8 @@ export function SelectColorsWorkspace() {
 function SelectColorsWorkspaceContent() {
   const tx = useTx();
   const workspace = useSelectColorsWorkspaceController();
+  const moodBoard = useMoodBoard();
+  const [inspirationMode, setInspirationMode] = useState<InspirationMode>('styles');
   const hasInspirationSource = workspace.catalogSource !== 'none';
   const draft = useWorkspaceDraft(
     hasInspirationSource,
@@ -115,27 +115,25 @@ function SelectColorsWorkspaceContent() {
       onActiveTabChange={handleToolsTabChange}
     />
   );
-  const inspirationModal = (
-    <InspirationModal
-      open={workspace.inspirationModalOpen && !workspace.isReviewPhase}
+  const inspirationModal =
+    <WorkspaceInspiration
+      open={workspace.inspirationModalOpen}
       onClose={() => workspace.setInspirationModalOpen(false)}
-    >
-      <StyleGallery
-        styles={DESIGN_STYLES}
-        selectedStyleId={workspace.selectedStyleId}
-        onSelectStyle={workspace.handleSelectStyle}
-        variant="embedded"
-        showHeader={false}
-      />
-    </InspirationModal>
-  );
+      mode={inspirationMode}
+      setMode={setInspirationMode}
+      board={moodBoard}
+      rolePalette={workspace.rolePalette}
+      selectedStyleId={workspace.selectedStyleId}
+      onSelectStyle={workspace.handleSelectStyle}
+      onApply={workspace.handleApplyMoodBoard}
+      onSelectTemplate={hasInspirationSource || workspace.isImageBusy ? undefined : workspace.handleSelectTemplate}
+    />;
 
   const sharedChrome = (
     <>
       <div aria-live="polite" aria-atomic="true" className="sr-only">
         {tx(workspace.statusMessage)}
       </div>
-
       <WorkspaceHeader
         projectName={projects.currentProject?.name ?? null}
         showProject={hasInspirationSource}
@@ -143,9 +141,12 @@ function SelectColorsWorkspaceContent() {
         steps={hasInspirationSource ? <WorkspaceStepTabs onSidebarTabChange={setActiveTab} /> : undefined}
         onCraftieHome={draft.hasPendingDraft ? () => {} : workspace.requestCraftieHome}
         onOpenMyProjects={() => setMyProjectsOpen(true)}
+        onOpenMoodBoard={hasInspirationSource && !workspace.isImageBusy ? () => {
+          setInspirationMode('board');
+          workspace.setInspirationModalOpen(true);
+        } : undefined}
         {...workspaceExportProps(workspace)}
       />
-
       {workspace.error ? (
         <p
           role="alert"

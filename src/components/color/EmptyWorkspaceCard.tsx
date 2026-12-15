@@ -92,7 +92,7 @@ export function EmptyWorkspaceCard({
       </div>
 
       {/* Right: the inspiration action card. */}
-      <div className="flex h-full w-full flex-col justify-between rounded-lg border border-border/60 bg-surface-raised p-5 lg:p-6">
+      <div className="w-full self-start rounded-lg border border-border/60 bg-surface-raised p-5 lg:p-6">
         <div>
           <h2
             id="workspace-empty-title"
@@ -132,7 +132,7 @@ export function EmptyWorkspaceCard({
                   <span className="text-chrome-body font-bold text-ink">{t('start.exploreStyles')}</span>
                 </div>
                 <p className="mt-1 text-chrome-label text-muted">
-                  {t('start.exploreStylesCount', { count: DESIGN_STYLES.length })}
+                  {t('moodBoard.startHint', { count: DESIGN_STYLES.length })}
                 </p>
               </div>
 

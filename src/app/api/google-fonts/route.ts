@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import type { GoogleFontCategory, GoogleFontOption } from '@lib/typography/googleFontsCatalog';
+import { parseFontAxes } from '@lib/typography/variableFonts';
 
 const GOOGLE_FONTS_METADATA_URL = 'https://fonts.google.com/metadata/fonts';
 
@@ -17,7 +18,7 @@ const VALID_CATEGORIES = new Set<GoogleFontCategory>([
 ]);
 
 type GoogleFontsMetadataResponse = {
-  familyMetadataList?: Array<{ family?: unknown; category?: unknown }>;
+  familyMetadataList?: Array<{ family?: unknown; category?: unknown; axes?: unknown }>;
 };
 
 function normalizeCategory(category: string): GoogleFontCategory | null {
@@ -45,7 +46,8 @@ export async function GET() {
     }
 
     const category = normalizeCategory(item.category);
-    return category ? [{ family: item.family, category }] : [];
+    const axes = parseFontAxes(item.axes);
+    return category ? [{ family: item.family, category, ...(axes.length ? { axes } : {}) }] : [];
   });
 
   return NextResponse.json({ fonts });

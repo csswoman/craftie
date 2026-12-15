@@ -15,6 +15,7 @@ import { pickReadableTextColor } from '@lib/color/readableText';
 
 import { useDialogAccessibility } from '@/lib/browser/useDialogAccessibility';
 import { ColorDetailActionRow } from './ColorDetailActionRow';
+import { InspectorColorPicker } from './InspectorColorPicker';
 import { useT, useTx } from '@/context/I18nContext';
 
 export type ColorDetailsDrawerProps = {
@@ -135,6 +136,7 @@ export function ColorDetailsDrawer({
         </header>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
+          <InspectorColorPicker hex={details.hex} onApply={onReplaceColor ? handleReplace : onAddColor ? handleAdd : undefined} />
           <DrawerSection title={t('ui.ColorDetailsDrawer.harmonies')}>
             <div className="space-y-3">
               {details.harmonies.map((harmony) => (
@@ -143,8 +145,8 @@ export function ColorDetailsDrawer({
                     {tx(HARMONY_TYPE_LABELS[harmony.type])}
                   </p>
                   <ul className="flex gap-2">
-                    {harmony.colors.map((hex) => (
-                      <li key={`${harmony.type}-${hex}`} className="min-w-0 flex-1">
+                    {harmony.colors.map((hex, index) => (
+                      <li key={`${harmony.type}-${index}`} className="min-w-0 flex-1">
                         <ColorDetailActionRow
                           variant="card"
                           hex={hex}

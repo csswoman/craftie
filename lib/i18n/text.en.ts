@@ -39,6 +39,8 @@ export const enText: Record<string, string> = {
   "el fondo": "the background",
   "Ajustar solo la luminosidad no alcanza. Cambia ambos colores o usa blanco o negro para el texto.": "Adjusting lightness alone isn't enough. Change both colors or use white or black for the text.",
   "Para texto grande (18 px en negrita o 24 px) basta con 3:1.": "For large text (18 px bold or 24 px), 3:1 is enough.",
+  "Para texto grande (18.66 px en negrita o 24 px) basta con 3:1.": "For large text (18.66 px bold or 24 px), 3:1 is enough.",
+  "Prueba otra combinación de texto y fondo para alcanzar el contraste requerido.": "Try a different text and background pairing to reach the contrast target.",
   "sintético": "synthetic",
   "Primera serie; no necesita separación previa.": "First series; it needs no prior separation.",
   "Mantiene separación perceptual.": "Keeps perceptual separation.",

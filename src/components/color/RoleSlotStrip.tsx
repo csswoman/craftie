@@ -20,7 +20,7 @@ export type RoleSlotStripProps = {
   variant?: 'compact' | 'expanded';
   editable?: boolean;
   onSelectRole: (role: PaletteRoleId) => void;
-  onOpenDetails: (hex: string) => void;
+  onOpenDetails: (hex: string, role: PaletteRoleId) => void;
 };
 
 export function RoleSlotStrip({
@@ -92,7 +92,7 @@ export function RoleSlotStrip({
               editable={editable}
               isWideLayout={isWideLayout}
               onSelectRole={onSelectRole}
-              onOpenDetails={onOpenDetails}
+              onOpenDetails={(hex) => onOpenDetails(hex, role)}
               onRandomizeColor={() => {
                 if (!rolePalette || lockedSet.has(role)) {
                   return;

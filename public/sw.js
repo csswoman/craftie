@@ -1,7 +1,7 @@
 /* Craftie service worker: offline support for the studio and its tools.
  * - Hashed build assets and fonts: cache-first (they never change under the same URL).
  * - Pages: network-first, falling back to the last cached copy, then to the studio.
- * Everything runs locally; nothing is sent anywhere. Bump VERSION to drop old caches. */
+ * Bump VERSION to drop old caches. */
 const VERSION = 'v1';
 const STATIC_CACHE = `craftie-static-${VERSION}`;
 const PAGE_CACHE = `craftie-pages-${VERSION}`;

@@ -10,6 +10,7 @@ import { AppliedTypeZone } from '@/components/font-pairing/AppliedTypeZone';
 import type { CustomFontSubmitInput } from '@/components/font-pairing/CustomFontModal';
 import { CustomFontModal } from '@/components/font-pairing/CustomFontModal';
 import { PairingList } from '@/components/font-pairing/PairingList';
+import { TypographyTools } from '@/components/font-pairing/TypographyTools';
 import type { SizeOverrides } from '@/components/font-pairing/FineTuneSizes';
 import type { TypographySpacing } from '@/components/font-pairing/SpacingControls';
 import { useT } from '@/context/I18nContext';
@@ -120,6 +121,7 @@ export function SidebarTypographySection({
         onClose={() => setUploadOpen(false)}
         onApply={onApplyCustomFont}
       />
+      <TypographyTools applied={applied} disabled={listInert} onApply={onSelectPairing} />
       {!configOpen ? (
         <>
           <PairingList pairings={fontPairings} recommendedPairings={recommendedPairings} selectedCatalogPairId={selectedCatalogPairId} listInert={listInert} onSelectPairing={onSelectPairing} onPreviewPairing={onPreviewPairing} onClearPreview={onClearPreview} variant="tools" />

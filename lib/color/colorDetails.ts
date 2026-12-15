@@ -1,5 +1,5 @@
 import { differenceEuclidean, formatHex } from 'culori';
-import { toOklch } from './oklchMath';
+import { deriveChromatic, toOklch } from './oklchMath';
 
 import { nameForHex, namePalette } from './naming';
 import { normalizeHex } from './normalizeHex';
@@ -153,6 +153,23 @@ export function getColorHarmonies(hex: string): ColorHarmony[] {
     type,
     colors: withHueOffsets(base, HARMONY_OFFSETS[type]),
   }));
+}
+
+export const PALETTE_HARMONY_TYPES = ['complementary', 'triadic', 'split-complementary', 'tetradic'] as const;
+
+export function getPaletteHarmony(hex: string, type: typeof PALETTE_HARMONY_TYPES[number]): string[] {
+  const primary = normalizeHex(hex);
+  const { l, c, h } = hexToOklch(primary);
+  const lightness = Math.min(0.82, Math.max(0.32, l));
+  return HARMONY_OFFSETS[type].map((offset) => offset === 0
+    ? primary
+    : normalizeHex(`oklch(${lightness} ${Math.max(c, 0.1)} ${((h ?? 145) + offset) % 360})`));
+}
+
+export function suggestPaletteAccents(primary: string): string[] {
+  const base = normalizeHex(primary);
+  return [...new Set([180, 150, 210].map((offset) => normalizeHex(deriveChromatic(base, offset))))]
+    .filter((hex) => hex !== base);
 }
 
 export function getColorShades(hex: string, count = 10): string[] {

@@ -7,11 +7,13 @@ import {
 
 import { Button } from '@/components/ui/Button';
 import { useT, useTx } from '@/context/I18nContext';
+import { ContrastColorChanges } from './ContrastColorChanges';
 
 interface ContrastSuggestionPanelProps {
   showSuggestion: boolean;
   suggestion: AccessibleVariantSuggestion | null;
   backgroundHex: string;
+  foregroundHex: string;
   copied: boolean;
   canApply: boolean;
   onSuggest: () => void;
@@ -24,6 +26,7 @@ export function ContrastSuggestionPanel({
   showSuggestion,
   suggestion,
   backgroundHex,
+  foregroundHex,
   copied,
   canApply,
   onSuggest,
@@ -68,6 +71,7 @@ export function ContrastSuggestionPanel({
           </p>
         </div>
       </div>
+      <ContrastColorChanges from={foregroundHex} to={suggestion.hex} />
 
       <p
         className="rounded-md px-2.5 py-2 text-chrome-label leading-relaxed"

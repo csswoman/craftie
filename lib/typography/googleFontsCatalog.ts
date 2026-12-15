@@ -1,8 +1,11 @@
+import type { FontAxis } from './variableFonts';
+
 export type GoogleFontCategory = 'serif' | 'sans-serif' | 'display' | 'monospace' | 'handwriting';
 
 export type GoogleFontOption = {
   family: string;
   category: GoogleFontCategory;
+  axes?: FontAxis[];
 };
 
 /** Selectable filter value: either a concrete category or the catch-all 'all'. */

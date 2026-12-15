@@ -5,7 +5,9 @@ import { Check } from 'lucide-react';
 import type { CanvasViewId } from '@lib/color/canvasViews';
 import { getReadableTextChoice } from '@lib/color/readableText';
 
-import { useTx } from '@/context/I18nContext';
+import { useT, useTx } from '@/context/I18nContext';
+import { useCanvasView } from '@/context/CanvasViewContext';
+import { PaletteColorTools } from './PaletteColorTools';
 
 import { CanvasVisionSelect } from './CanvasVisionSelect';
 import { ColorsViewSwitch } from './ColorsViewSwitch';
@@ -54,6 +56,9 @@ export function ColorsStepToolbar({
   onToggleImagePicker?: () => void;
 }) {
   const tx = useTx();
+  const t = useT();
+  const { visionMode, setVisionMode } = useCanvasView();
+  const grayscale = visionMode === 'achromatopsia';
   const isPaletteView = activeView === 'colors';
   const failing = brandHexes.filter((hex) => getReadableTextChoice(hex).ratio < AA_TEXT).length;
 
@@ -72,7 +77,7 @@ export function ColorsStepToolbar({
         <p className="hidden text-chrome-label text-muted xl:block">{tx('Bloquea un color para conservarlo')}</p>
       ) : null}
 
-      <div className="ml-auto flex shrink-0 items-center gap-2.5">
+      <div className="ml-auto flex flex-wrap items-center gap-2.5">
         {previewEditMode && onPreviewEditModeChange ? (
           <PreviewEditModeToggle value={previewEditMode} onChange={onPreviewEditModeChange} />
         ) : null}
@@ -90,6 +95,16 @@ export function ColorsStepToolbar({
           </p>
         ) : null}
 
+        {isPaletteView ? (
+          <button
+            type="button"
+            aria-pressed={grayscale}
+            onClick={() => setVisionMode(grayscale ? 'none' : 'achromatopsia')}
+            className="min-h-11 rounded-lg border border-line px-2.5 text-chrome-label font-semibold text-ink hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-primary aria-pressed:border-primary aria-pressed:bg-surface-raised"
+          >
+            {t('vision.achromatopsia')}
+          </button>
+        ) : null}
         <CanvasVisionSelect />
 
         {imagePreviewUrl && onImageFileSelected && onImageRegenerate ? (
@@ -108,6 +123,7 @@ export function ColorsStepToolbar({
           </>
         ) : null}
       </div>
+      {isPaletteView ? <PaletteColorTools colors={brandHexes} editable={editable} /> : null}
     </div>
   );
 }
